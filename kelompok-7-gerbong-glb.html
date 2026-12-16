@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOTION LAB – Beranda & Simulasi Gerbong GLB</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* === KARTU IDENTITAS KELOMPOK 7 === */
+    .kelompok-7-card {
+      margin: 0 0 28px;
+      padding: 18px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .kelompok-7-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kelompok-7-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border-radius: 999px;
+    }
+
+    .kelompok-7-subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .kelompok-7-members {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .kelompok-7-members li {
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* === SIMULASI GERBONG KERETA DI ATAS REL (GLB) === */
+    .glb-rail-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .glb-rail-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .glb-rail-top h2 {
+      margin: 4px 0 0;
+      font-size: 1.25rem;
+    }
+
+    .glb-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.875rem;
+    }
+
+    .stat-pill {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .track-viewport {
+      position: relative;
+      height: 170px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 72%, #dcfce7 72%, #bbf7d0 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .km-marker {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .train-consist {
+      position: absolute;
+      bottom: 24px;
+      left: 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      will-change: transform;
+    }
+
+    .loco,
+    .gerbong {
+      position: relative;
+      height: 44px;
+      border-radius: 8px 8px 4px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+    }
+
+    .loco {
+      width: 68px;
+      background: #1d4ed8;
+      border-radius: 8px 16px 4px 4px;
+    }
+
+    .loco::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 14px;
+      width: 14px;
+      height: 8px;
+      background: #1e3a8a;
+      border-radius: 3px 3px 0 0;
+    }
+
+    .gerbong {
+      width: 64px;
+      background: #0284c7;
+    }
+
+    /* Coupler / penyambung antar gerbong */
+    .gerbong::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      bottom: 8px;
+      width: 6px;
+      height: 4px;
+      background: #334155;
+    }
+
+    /* Roda kereta */
+    .wheel {
+      position: absolute;
+      bottom: -6px;
+      width: 12px;
+      height: 12px;
+      background: #1e293b;
+      border: 2px solid #cbd5e1;
+      border-radius: 50%;
+    }
+
+    .wheel.left { left: 10px; }
+    .wheel.right { right: 10px; }
+
+    /* Bantalan & rel kereta */
+    .rail-bed {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        #78350f 0 10px,
+        transparent 10px 22px
+      );
+    }
+
+    .rail-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 16px;
+      height: 3px;
+      background: #475569;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      align-items: center;
+    }
+
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .control-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    button:hover {
+      filter: brightness(0.97);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Kartu Identitas Kelompok 7 (Laman Beranda) -->
+    <section id="kelompok-7" class="kelompok-7-card" aria-label="Identitas Kelompok 7">
+      <div class="kelompok-7-header">
+        <span class="kelompok-7-badge">Kelompok 7</span>
+        <p class="kelompok-7-subtitle">Tim Pengembang • Laboratorium Virtual Fisika SMA</p>
+      </div>
+      <ul class="kelompok-7-members">
+        <li>Nur Faizah Ramadhani</li>
+        <li>Aninda Faiha Zahraa</li>
+        <li>Diana Belinda Mayangsari</li>
+      </ul>
+    </section>
+
+    <!-- Simulasi Gerbong Kereta pada Rel (GLB) -->
+    <section class="glb-rail-box" aria-label="Simulasi Gerbong Kereta pada Rel">
+      <div class="glb-rail-top">
+        <div>
+          <span class="kelompok-7-badge">GLB • Gerbong &amp; Rel</span>
+          <h2>Rangkaian Kereta di Atas Rel</h2>
+        </div>
+        <div class="glb-stats">
+          <span class="stat-pill" id="stat-v">v = 20.00 m/s</span>
+          <span class="stat-pill" id="stat-s">s = 0.00 m</span>
+          <span class="stat-pill" id="stat-t">t = 0.00 s</span>
+        </div>
+      </div>
+
+      <div class="track-viewport" id="viewport">
+        <div class="km-marker" id="gerbong-info">Lokomotif + 3 Gerbong</div>
+        <div class="train-consist" id="train"></div>
+        <div class="rail-bed"></div>
+        <div class="rail-line"></div>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label for="jumlah-gerbong">
+            <span>Jumlah Gerbong</span>
+            <span id="label-gerbong">3 Gerbong</span>
+          </label>
+          <input id="jumlah-gerbong" type="range" min="1" max="6" value="3" />
+        </div>
+
+        <div class="control-group">
+          <label for="kecepatan-kmh">
+            <span>Kecepatan (GLB)</span>
+            <span id="label-kecepatan">72 km/jam</span>
+          </label>
+          <input id="kecepatan-kmh" type="range" min="10" max="120" step="2" value="72" />
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="primary" id="btn-toggle">Play</button>
+          <button type="button" id="btn-reset">Reset</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const trainEl = document.getElementById("train");
+    const viewportEl = document.getElementById("viewport");
+    const gerbongInput = document.getElementById("jumlah-gerbong");
+    const speedInput = document.getElementById("kecepatan-kmh");
+    const labelGerbong = document.getElementById("label-gerbong");
+    const labelKecepatan = document.getElementById("label-kecepatan");
+    const gerbongInfo = document.getElementById("gerbong-info");
+    const statV = document.getElementById("stat-v");
+    const statS = document.getElementById("stat-s");
+    const statT = document.getElementById("stat-t");
+    const btnToggle = document.getElementById("btn-toggle");
+    const btnReset = document.getElementById("btn-reset");
+
+    let isRunning = false;
+    let lastTimestamp = null;
+    let elapsedTime = 0; // detik (s)
+    let distanceMeters = 0; // meter (m)
+    let visualX = 16; // posisi piksel di lintasan
+
+    function renderTrain() {
+      const count = Number(gerbongInput.value);
+      labelGerbong.textContent = `${count} Gerbong`;
+      gerbongInfo.textContent = `Lokomotif + ${count} Gerbong`;
+
+      let html = `
+        <div class="loco" title="Lokomotif">
+          LOCO
+          <span class="wheel left"></span>
+          <span class="wheel right"></span>
+        </div>
+      `;
+
+      for (let i = 1; i <= count; i++) {
+        html += `
+          <div class="gerbong" title="Gerbong ${i}">
+            G-${i}
+            <span class="wheel left"></span>
+            <span class="wheel right"></span>
+          </div>
+        `;
+      }
+
+      trainEl.innerHTML = html;
+      updateTelemetry();
+    }
+
+    function getSpeedMs() {
+      const kmh = Number(speedInput.value);
+      labelKecepatan.textContent = `${kmh} km/jam`;
+      return kmh / 3.6;
+    }
+
+    function updateTelemetry() {
+      const vMs = getSpeedMs();
+      statV.textContent = `v = ${vMs.toFixed(2)} m/s`;
+      statS.textContent = `s = ${distanceMeters.toFixed(2)} m`;
+      statT.textContent = `t = ${elapsedTime.toFixed(2)} s`;
+    }
+
+    function step(timestamp) {
+      if (!isRunning) return;
+      if (lastTimestamp === null) lastTimestamp = timestamp;
+
+      const dt = (timestamp - lastTimestamp) / 1000;
+      lastTimestamp = timestamp;
+
+      const vMs = getSpeedMs();
+      elapsedTime += dt;
+      distanceMeters += vMs * dt;
+
+      // Skala visual agar nyaman dilihat di layar (1 m/s ≈ 6 px/s)
+      visualX += vMs * 6 * dt;
+      const trainWidth = trainEl.offsetWidth || 260;
+      const maxWidth = viewportEl.clientWidth;
+
+      if (visualX > maxWidth) {
+        visualX = -trainWidth;
+      }
+
+      trainEl.style.transform = `translateX(${visualX}px)`;
+      updateTelemetry();
+
+      requestAnimationFrame(step);
+    }
+
+    gerbongInput.addEventListener("input", renderTrain);
+    speedInput.addEventListener("input", updateTelemetry);
+
+    btnToggle.addEventListener("click", () => {
+      isRunning = !isRunning;
+      btnToggle.textContent = isRunning ? "Pause" : "Play";
+      if (isRunning) {
+        lastTimestamp = null;
+        requestAnimationFrame(step);
+      }
+    });
+
+    btnReset.addEventListener("click", () => {
+      isRunning = false;
+      btnToggle.textContent = "Play";
+      lastTimestamp = null;
+      elapsedTime = 0;
+      distanceMeters = 0;
+      visualX = 16;
+      trainEl.style.transform = `translateX(${visualX}px)`;
+      updateTelemetry();
+    });
+
+    renderTrain();
+  </script>
+</body>
+</html>
