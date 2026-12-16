@@ -3,304 +3,1679 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#8ec5fc" />
   <title>MOTION LAB – Virtual Laboratory of Straight Motion</title>
-  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --accent-orange: #f97316;
+      --accent-green: #10b981;
+      --accent-purple: #8b5cf6;
+      --border: #e2e8f0;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-page);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.2px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+    .brand-title { font-size: 1.2rem; font-weight: 700; display: block; line-height: 1.1; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+
+    nav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    nav a:hover { background: var(--primary-soft); color: var(--primary); }
+
+    /* Voice Bar */
+    .voice-bar {
+      background: linear-gradient(90deg, #eff6ff, #f0fdf4);
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 1.25rem;
+    }
+    .voice-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+    }
+    .voice-status { font-weight: 600; color: #1e40af; display: flex; align-items: center; gap: 0.4rem; }
+    .voice-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .btn-mini {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-mini:hover { background: #f1f5f9; transform: translateY(-1px); }
+
+    /* Container & Sections */
+    main { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+    section { margin-top: 3rem; scroll-margin-top: 110px; }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 0.5rem;
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 1.4rem; }
+    }
+    .pill-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 { font-size: clamp(1.75rem, 3vw, 2.45rem); line-height: 1.18; margin-bottom: 0.85rem; }
+    .hero p { color: var(--muted); margin-bottom: 1.35rem; font-size: 0.98rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 0.7rem 1.2rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); }
+    .btn-orange { background: var(--accent-orange); color: #fff; box-shadow: 0 6px 16px rgba(249, 115, 22, 0.25); }
+    .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1; }
+
+    /* Hero SVG Art Frame */
+    .hero-art {
+      background: #e0f2fe;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid #fff;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.15);
+    }
+    .hero-art svg { display: block; width: 100%; height: auto; }
+
+    /* Quick Feature Cards */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.1rem;
+      text-decoration: none;
+      color: var(--ink);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .feature-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    /* Lab Cards */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .formula-bar {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      padding: 0.5rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* Simulation Canvas Wrapper */
+    .canvas-stage {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+      background: #bae6fd;
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+    canvas.sim-canvas {
+      display: block;
+      width: 100%;
+      height: 290px;
+    }
+
+    /* Telemetry Grid */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .tele-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+    }
+    .tele-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; display: block; }
+    .tele-val { font-family: 'Fredoka', sans-serif; font-size: 1.15rem; color: var(--ink); }
+
+    /* Controls */
+    .controls-panel {
+      background: #f1f5f9;
+      border-radius: 16px;
+      padding: 1.15rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .controls-panel { grid-template-columns: 1fr; }
+    }
+    .slider-group { display: flex; flex-direction: column; gap: 0.75rem; }
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.3rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .mode-switch { display: flex; gap: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+    .mode-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: var(--accent-orange); color: #fff; border-color: var(--accent-orange); }
+
+    .playback-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .btn-play { background: #10b981; color: #fff; }
+    .btn-pause { background: #f59e0b; color: #fff; }
+    .btn-resume { background: #3b82f6; color: #fff; }
+    .btn-reset { background: #ef4444; color: #fff; }
+
+    /* Mini Charts Row inside Labs */
+    .mini-charts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    @media (max-width: 850px) { .mini-charts { grid-template-columns: 1fr; } }
+    .chart-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem;
+    }
+    .chart-card h4 { font-size: 0.88rem; margin-bottom: 0.4rem; color: #334155; }
+    .chart-card canvas { width: 100%; height: 150px; display: block; }
+
+    /* Materi Section */
+    .materi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    .materi-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.4rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .materi-box h3 { margin-bottom: 0.6rem; font-size: 1.2rem; }
+    .materi-box ul { padding-left: 1.2rem; color: #334155; font-size: 0.92rem; }
+    .materi-box li { margin-bottom: 0.4rem; }
+    .example-box {
+      margin-top: 0.85rem;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    /* Interactive Graph Analysis Section */
+    .graph-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin: 1rem 0 1.25rem;
+      background: #f8fafc;
+      padding: 0.9rem 1.1rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .source-tabs { display: flex; gap: 0.5rem; }
+    .source-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .source-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Quiz Section */
+    .quiz-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .quiz-q { font-weight: 700; margin-bottom: 0.75rem; }
+    .quiz-options { display: grid; gap: 0.5rem; }
+    .quiz-opt {
+      text-align: left;
+      padding: 0.65rem 0.95rem;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: 0.15s;
+    }
+    .quiz-opt:hover { border-color: var(--primary); background: #eff6ff; }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; font-weight: 700; }
+    .quiz-feedback { margin-top: 0.6rem; font-size: 0.85rem; font-weight: 600; }
+    .quiz-summary {
+      background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+      border: 1px solid #bfdbfe;
+      border-radius: 18px;
+      padding: 1.4rem;
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand-wrap" data-nav="home" role="button" tabindex="0" aria-label="Kembali ke Beranda MOTION LAB">
-      <img src="assets/images/logo-motion-lab.svg" alt="Logo MOTION LAB" class="brand-logo" />
-      <div class="brand-text">
-        <span class="brand-name">MOTION LAB</span>
-        <span class="brand-sub">Virtual Laboratory of Straight Motion</span>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#beranda" class="brand">
+        <div class="brand-badge">ML</div>
+        <div>
+          <span class="brand-title">MOTION LAB</span>
+          <span class="brand-sub">Virtual Laboratory of Straight Motion</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#glb">GLB</a>
+        <a href="#glbb">GLBB</a>
+        <a href="#materi">MATERI</a>
+        <a href="#grafik">GRAFIK</a>
+        <a href="#latihan">LATIHAN</a>
+      </nav>
+    </div>
+    <div class="voice-bar">
+      <div class="voice-inner">
+        <div class="voice-status" id="voiceStatus">🎙️ Narator Suara Siap (Bahasa Indonesia)</div>
+        <div class="voice-btns">
+          <button class="btn-mini" onclick="playVoice()">▶ PLAY VOICE</button>
+          <button class="btn-mini" onclick="pauseVoice()">⏸ PAUSE VOICE</button>
+          <button class="btn-mini" onclick="stopVoice()">⏹ STOP VOICE</button>
+          <button class="btn-mini" id="muteBtn" onclick="toggleMute()">🔇 MUTE</button>
+        </div>
       </div>
     </div>
-
-    <nav class="main-nav" aria-label="Navigasi Utama">
-      <button class="nav-btn active" data-nav="home">Beranda</button>
-      <button class="nav-btn" data-nav="glb">GLB</button>
-      <button class="nav-btn" data-nav="glbb">GLBB</button>
-      <button class="nav-btn" data-nav="materi">MATERI</button>
-      <button class="nav-btn" data-nav="grafik">GRAFIK</button>
-      <button class="nav-btn" data-nav="latihan">LATIHAN</button>
-    </nav>
   </header>
 
-  <section class="voice-bar" aria-label="Kontrol Narator Suara">
-    <div class="voice-status">
-      <span class="voice-dot" id="voiceDot"></span>
-      <span id="voiceStatusText">Narator Suara Siap (Bahasa Indonesia)</span>
-    </div>
-    <div class="voice-controls">
-      <button id="btnPlayVoice" class="pill-btn pill-play" type="button">▶ PLAY VOICE</button>
-      <button id="btnPauseVoice" class="pill-btn pill-pause" type="button">⏸ PAUSE VOICE</button>
-      <button id="btnStopVoice" class="pill-btn pill-stop" type="button">⏹ STOP VOICE</button>
-      <button id="btnMuteVoice" class="pill-btn pill-mute" type="button">🔇 MUTE</button>
-    </div>
-  </section>
-
-  <main class="app-stage">
-    <!-- HALAMAN UTAMA -->
-    <section id="page-home" class="page active" aria-labelledby="homeTitle">
-      <div class="hero-panel">
-        <div class="hero-copy">
-          <span class="tag-pill">Laboratorium Virtual Fisika SMA</span>
-          <h1 id="homeTitle">MOTION LAB – Virtual Laboratory of Straight Motion</h1>
-          <p class="hero-desc">
-            Jelajahi gerak lurus beraturan dan berubah beraturan melalui animasi 2D yang hidup,
-            eksperimen langsung, grafik real-time, narator suara, materi ringkas, serta latihan soal interaktif.
-          </p>
-          <div class="hero-actions">
-            <button id="btnStartLearning" class="btn-primary-soft" type="button">MULAI BELAJAR</button>
-            <button class="btn-secondary-soft" data-nav="glb" type="button">Eksperimen GLB</button>
-            <button class="btn-secondary-soft" data-nav="glbb" type="button">Eksperimen GLBB</button>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <img src="assets/images/hero-scene.svg" alt="Ilustrasi kereta api GLB dan mobil GLBB pada lanskap pastel" class="hero-svg" />
+  <main>
+    <!-- HERO SECTION -->
+    <section id="beranda" class="hero">
+      <div>
+        <span class="pill-tag">Laboratorium Virtual Fisika SMA</span>
+        <h1>MOTION LAB – Virtual Laboratory of Straight Motion</h1>
+        <p>
+          Jelajahi gerak lurus beraturan dan berubah beraturan melalui animasi 2D kartun yang hidup,
+          eksperimen langsung, grafik real-time, narator suara, materi ringkas, serta latihan soal interaktif.
+        </p>
+        <div class="hero-actions">
+          <a href="#glb" class="btn btn-primary">🚄 Eksperimen GLB</a>
+          <a href="#glbb" class="btn btn-orange">🏎️ Eksperimen GLBB</a>
+          <a href="#materi" class="btn btn-outline">📘 Mulai Belajar</a>
         </div>
       </div>
 
-      <div class="quick-links-strip">
-        <button class="strip-link" data-nav="glb" type="button">
+      <!-- Custom Rich 2D Cartoon Vector Illustration (Train GLB + Car GLBB) -->
+      <div class="hero-art">
+        <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="65%" stop-color="#bae6fd"/>
+              <stop offset="100%" stop-color="#e0f2fe"/>
+            </linearGradient>
+            <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#86efac"/>
+              <stop offset="100%" stop-color="#4ade80"/>
+            </linearGradient>
+            <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+            <linearGradient id="trainBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+            <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fb923c"/>
+              <stop offset="100%" stop-color="#ea580c"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Sky -->
+          <rect width="640" height="400" fill="url(#skyGrad)"/>
+
+          <!-- Sun with soft glow -->
+          <circle cx="545" cy="72" r="46" fill="#fef08a" opacity="0.45"/>
+          <circle cx="545" cy="72" r="32" fill="#facc15"/>
+
+          <!-- Fluffy Cartoon Clouds -->
+          <g fill="#ffffff" opacity="0.92">
+            <circle cx="110" cy="70" r="22"/><circle cx="135" cy="64" r="28"/><circle cx="164" cy="72" r="20"/>
+            <rect x="108" y="72" width="58" height="20" rx="10"/>
+            <circle cx="350" cy="55" r="18"/><circle cx="372" cy="50" r="23"/><circle cx="395" cy="57" r="17"/>
+            <rect x="348" y="57" width="48" height="17" rx="8"/>
+          </g>
+
+          <!-- Distant Mountains -->
+          <polygon points="0,235 95,120 205,235" fill="#94a3b8"/>
+          <polygon points="95,120 68,153 84,158 95,148 108,160 122,153" fill="#f8fafc"/>
+          <polygon points="150,235 275,105 405,235" fill="#64748b"/>
+          <polygon points="275,105 245,137 262,143 275,132 290,144 305,137" fill="#f8fafc"/>
+
+          <!-- Rolling Hills -->
+          <path d="M0,220 Q160,175 340,215 T640,200 L640,275 L0,275 Z" fill="url(#hillFar)"/>
+          <path d="M0,242 Q220,210 430,240 T640,225 L640,295 L0,295 Z" fill="url(#hillNear)"/>
+
+          <!-- Cartoon Trees -->
+          <g>
+            <rect x="64" y="198" width="8" height="24" rx="3" fill="#78350f"/>
+            <circle cx="68" cy="190" r="18" fill="#15803d"/>
+            <circle cx="62" cy="185" r="12" fill="#22c55e"/>
+            <rect x="468" y="192" width="8" height="24" rx="3" fill="#78350f"/>
+            <circle cx="472" cy="184" r="18" fill="#15803d"/>
+            <circle cx="478" cy="179" r="12" fill="#22c55e"/>
+          </g>
+
+          <!-- Elevated Railway Viaduct for Train (GLB) -->
+          <rect x="0" y="248" width="640" height="14" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+          <g fill="#94a3b8" stroke="#475569" stroke-width="2">
+            <rect x="45" y="262" width="22" height="36"/>
+            <rect x="195" y="262" width="22" height="36"/>
+            <rect x="345" y="262" width="22" height="36"/>
+            <rect x="495" y="262" width="22" height="36"/>
+          </g>
+          <!-- Rail Track -->
+          <line x1="0" y1="246" x2="640" y2="246" stroke="#334155" stroke-width="4"/>
+
+          <!-- Cartoon High-Speed Train (GLB) -->
+          <g transform="translate(85, 184)">
+            <!-- Speed lines (constant velocity) -->
+            <line x1="-45" y1="22" x2="-12" y2="22" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="-60" y1="36" x2="-18" y2="36" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <!-- Label Tag -->
+            <rect x="65" y="-26" width="118" height="22" rx="11" fill="#1e3a8a"/>
+            <text x="124" y="-11" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="11" font-weight="700">GLB • v = Konstan</text>
+            <!-- Pantograph -->
+            <polyline points="90,8 102,-4 114,8" fill="none" stroke="#334155" stroke-width="2.5"/>
+            <line x1="94" y1="-4" x2="110" y2="-4" stroke="#334155" stroke-width="3"/>
+            <!-- Coach 1 -->
+            <rect x="0" y="8" width="115" height="46" rx="10" fill="url(#trainBody)" stroke="#1e293b" stroke-width="2.5"/>
+            <rect x="0" y="34" width="115" height="7" fill="#38bdf8"/>
+            <rect x="14" y="16" width="22" height="14" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="46" y="16" width="22" height="14" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="78" y="16" width="22" height="14" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.5"/>
+            <!-- Coupler -->
+            <rect x="115" y="34" width="10" height="8" fill="#334155"/>
+            <!-- Locomotive Nose -->
+            <path d="M125,8 L215,8 Q252,8 264,42 Q266,54 252,54 L125,54 Z" fill="url(#trainBody)" stroke="#1e293b" stroke-width="2.5"/>
+            <path d="M125,34 L261,34 L263,41 L125,41 Z" fill="#facc15"/>
+            <!-- Cockpit Window -->
+            <path d="M206,14 L236,14 Q248,22 252,31 L206,31 Z" fill="#0f172a"/>
+            <path d="M210,16 L232,16 L238,24 L210,24 Z" fill="#7dd3fc" opacity="0.6"/>
+            <!-- Passenger Windows -->
+            <rect x="138" y="16" width="22" height="14" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="170" y="16" width="22" height="14" rx="4" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.5"/>
+            <!-- Headlight -->
+            <circle cx="256" cy="45" r="4.5" fill="#fef08a"/>
+            <!-- Wheels -->
+            <g fill="#334155" stroke="#0f172a" stroke-width="2">
+              <circle cx="25" cy="56" r="7"/><circle cx="88" cy="56" r="7"/>
+              <circle cx="152" cy="56" r="7"/><circle cx="225" cy="56" r="7"/>
+            </g>
+          </g>
+
+          <!-- Asphalt Highway Foreground for Car (GLBB) -->
+          <rect x="0" y="295" width="640" height="105" fill="#334155"/>
+          <rect x="0" y="292" width="640" height="6" fill="#94a3b8"/>
+          <line x1="0" y1="348" x2="640" y2="348" stroke="#facc15" stroke-width="4" stroke-dasharray="28,20"/>
+
+          <!-- Cartoon Sport Car (GLBB) -->
+          <g transform="translate(275, 292)">
+            <!-- Turbo Flame & Speed Lines -->
+            <polygon points="-28,36 -6,30 -6,42" fill="#f97316"/>
+            <polygon points="-18,36 -6,33 -6,39" fill="#fef08a"/>
+            <line x1="-65" y1="22" x2="-22" y2="22" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="-80" y1="45" x2="-35" y2="45" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            <!-- Label Tag -->
+            <rect x="24" y="-24" width="128" height="22" rx="11" fill="#9a3412"/>
+            <text x="88" y="-9" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="11" font-weight="700">GLBB • a ≠ 0 m/s²</text>
+            <!-- Car Cabin -->
+            <path d="M36,22 L58,4 L114,4 L138,22 Z" fill="url(#carBody)" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Windows -->
+            <path d="M62,8 L84,8 L84,21 L46,21 Z" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.5"/>
+            <path d="M90,8 L111,8 L128,21 L90,21 Z" fill="#e0f2fe" stroke="#1e293b" stroke-width="1.5"/>
+            <!-- Car Body -->
+            <path d="M4,22 L158,22 Q174,22 176,36 L176,46 L4,46 Q0,46 0,34 Q0,22 4,22 Z" fill="url(#carBody)" stroke="#1e293b" stroke-width="2.5"/>
+            <!-- Racing Stripe -->
+            <rect x="6" y="32" width="166" height="5" fill="#ffffff"/>
+            <!-- Headlight & Taillight -->
+            <ellipse cx="171" cy="31" rx="4" ry="6" fill="#fef08a"/>
+            <rect x="1" y="26" width="5" height="9" rx="2" fill="#ef4444"/>
+            <!-- Wheels -->
+            <g>
+              <circle cx="40" cy="48" r="15" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+              <circle cx="40" cy="48" r="7" fill="#cbd5e1"/>
+              <circle cx="136" cy="48" r="15" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+              <circle cx="136" cy="48" r="7" fill="#cbd5e1"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- QUICK CARDS -->
+    <div class="feature-grid">
+      <a href="#glb" class="feature-card">
+        <div class="feature-icon" style="background:#dbeafe;">🚄</div>
+        <div>
           <strong>GLB (Kereta Api)</strong>
-          <span>Kecepatan tetap, a = 0</span>
-        </button>
-        <button class="strip-link" data-nav="glbb" type="button">
+          <div style="font-size:0.82rem;color:var(--muted);">Kecepatan tetap, a = 0</div>
+        </div>
+      </a>
+      <a href="#glbb" class="feature-card">
+        <div class="feature-icon" style="background:#ffedd5;">🏎️</div>
+        <div>
           <strong>GLBB (Mobil)</strong>
-          <span>Dipercepat &amp; diperlambat</span>
-        </button>
-        <button class="strip-link" data-nav="materi" type="button">
+          <div style="font-size:0.82rem;color:var(--muted);">Dipercepat &amp; diperlambat</div>
+        </div>
+      </a>
+      <a href="#materi" class="feature-card">
+        <div class="feature-icon" style="background:#dcfce7;">📚</div>
+        <div>
           <strong>MATERI</strong>
-          <span>Konsep, rumus &amp; contoh</span>
-        </button>
-        <button class="strip-link" data-nav="grafik" type="button">
+          <div style="font-size:0.82rem;color:var(--muted);">Konsep, rumus &amp; contoh</div>
+        </div>
+      </a>
+      <a href="#grafik" class="feature-card">
+        <div class="feature-icon" style="background:#f3e8ff;">📈</div>
+        <div>
           <strong>GRAFIK</strong>
-          <span>Kurva s-t, v-t &amp; a-t</span>
-        </button>
-        <button class="strip-link" data-nav="latihan" type="button">
+          <div style="font-size:0.82rem;color:var(--muted);">Kurva s-t, v-t &amp; a-t</div>
+        </div>
+      </a>
+      <a href="#latihan" class="feature-card">
+        <div class="feature-icon" style="background:#fef9c3;">🎯</div>
+        <div>
           <strong>LATIHAN</strong>
-          <span>15 soal pilihan ganda</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- HALAMAN LABORATORIUM GLB -->
-    <section id="page-glb" class="page" aria-labelledby="glbTitle">
-      <div class="section-head">
-        <div>
-          <span class="tag-pill tag-mint">Laboratorium GLB • Kereta Api</span>
-          <h2 id="glbTitle">Simulasi Gerak Lurus Beraturan (GLB)</h2>
+          <div style="font-size:0.82rem;color:var(--muted);">15 soal pilihan ganda</div>
         </div>
-        <p class="formula-chip">Rumus SI: <span class="math-txt">s = v × t</span> &nbsp;|&nbsp; <span class="math-txt">v = s / t</span> &nbsp;|&nbsp; <span class="math-txt">t = s / v</span> &nbsp;|&nbsp; <span class="math-txt">a = 0 m/s²</span></p>
+      </a>
+    </div>
+
+    <!-- SIMULASI GLB -->
+    <section id="glb" class="lab-card">
+      <div class="lab-header">
+        <div>
+          <span class="pill-tag">Laboratorium GLB • Kereta Api</span>
+          <h2>Simulasi Gerak Lurus Beraturan (GLB)</h2>
+        </div>
+        <div class="formula-bar">Rumus SI: s = v × t &nbsp;|&nbsp; v = s / t &nbsp;|&nbsp; t = s / v &nbsp;|&nbsp; a = 0 m/s²</div>
       </div>
 
-      <div class="canvas-frame">
-        <canvas id="glbCanvas" width="900" height="300"></canvas>
+      <div class="canvas-stage">
+        <canvas id="glbCanvas" class="sim-canvas" width="1100" height="290"></canvas>
       </div>
 
-      <div class="telemetry-strip">
-        <div class="telem-item"><span>Kecepatan (v)</span><strong id="glbVelDisplay">0.00 m/s (0 km/jam)</strong></div>
-        <div class="telem-item"><span>Jarak (s)</span><strong id="glbDistDisplay">0.00 m</strong></div>
-        <div class="telem-item"><span>Waktu (t)</span><strong id="glbTimeDisplay">0.00 s</strong></div>
-        <div class="telem-item"><span>Percepatan (a)</span><strong id="glbAccDisplay">0.00 m/s²</strong></div>
+      <div class="telemetry-grid">
+        <div class="tele-box">
+          <span class="tele-label">Kecepatan (v)</span>
+          <span class="tele-val" id="glbVText">0.00 m/s (0 km/jam)</span>
+        </div>
+        <div class="tele-box">
+          <span class="tele-label">Jarak (s)</span>
+          <span class="tele-val" id="glbSText">0.00 m</span>
+        </div>
+        <div class="tele-box">
+          <span class="tele-label">Waktu (t)</span>
+          <span class="tele-val" id="glbTText">0.00 s</span>
+        </div>
+        <div class="tele-box">
+          <span class="tele-label">Percepatan (a)</span>
+          <span class="tele-val">0.00 m/s²</span>
+        </div>
       </div>
 
-      <div class="control-bar">
-        <div class="slider-box">
-          <div class="slider-top">
-            <label for="glbSpeedSlider">Kecepatan Kereta (0 – 120 km/jam)</label>
-            <span id="glbSpeedLabel">72 km/jam (20.00 m/s)</span>
+      <div class="controls-panel">
+        <div class="slider-group">
+          <div class="slider-item">
+            <label>
+              <span>Kecepatan Kereta (0 – 120 km/jam)</span>
+              <span id="glbSliderLabel">72 km/jam (20.00 m/s)</span>
+            </label>
+            <input type="range" id="glbSpeedSlider" min="0" max="120" step="1" value="72" oninput="updateGlbSetting()">
           </div>
-          <input id="glbSpeedSlider" type="range" min="0" max="120" step="1" value="72" />
         </div>
-
-        <div class="sim-buttons">
-          <button id="glbPlayBtn" class="sim-btn btn-play" type="button">PLAY</button>
-          <button id="glbPauseBtn" class="sim-btn btn-pause" type="button">PAUSE</button>
-          <button id="glbResumeBtn" class="sim-btn btn-resume" type="button">RESUME</button>
-          <button id="glbResetBtn" class="sim-btn btn-reset" type="button">RESET</button>
+        <div class="playback-btns">
+          <button class="btn btn-play" onclick="glbControl('play')">▶ PLAY</button>
+          <button class="btn btn-pause" onclick="glbControl('pause')">⏸ PAUSE</button>
+          <button class="btn btn-resume" onclick="glbControl('resume')">⏯ RESUME</button>
+          <button class="btn btn-reset" onclick="glbControl('reset')">↺ RESET</button>
         </div>
       </div>
 
-      <div class="mini-charts-row">
-        <div class="mini-chart-panel">
-          <div class="mini-chart-title">Grafik Posisi – Waktu (s-t)</div>
-          <canvas id="glbChartST" width="280" height="150"></canvas>
+      <div class="mini-charts">
+        <div class="chart-card">
+          <h4>Grafik Posisi – Waktu (s-t)</h4>
+          <canvas id="glbChartS" width="340" height="150"></canvas>
         </div>
-        <div class="mini-chart-panel">
-          <div class="mini-chart-title">Grafik Kecepatan – Waktu (v-t)</div>
-          <canvas id="glbChartVT" width="280" height="150"></canvas>
+        <div class="chart-card">
+          <h4>Grafik Kecepatan – Waktu (v-t)</h4>
+          <canvas id="glbChartV" width="340" height="150"></canvas>
         </div>
-        <div class="mini-chart-panel">
-          <div class="mini-chart-title">Grafik Percepatan – Waktu (a-t)</div>
-          <canvas id="glbChartAT" width="280" height="150"></canvas>
+        <div class="chart-card">
+          <h4>Grafik Percepatan – Waktu (a-t)</h4>
+          <canvas id="glbChartA" width="340" height="150"></canvas>
         </div>
       </div>
     </section>
 
-    <!-- HALAMAN LABORATORIUM GLBB -->
-    <section id="page-glbb" class="page" aria-labelledby="glbbTitle">
-      <div class="section-head">
+    <!-- SIMULASI GLBB -->
+    <section id="glbb" class="lab-card">
+      <div class="lab-header">
         <div>
-          <span class="tag-pill tag-peach">Laboratorium GLBB • Mobil</span>
-          <h2 id="glbbTitle">Simulasi Gerak Lurus Berubah Beraturan (GLBB)</h2>
+          <span class="pill-tag" style="background:#ffedd5;color:#c2410c;">Laboratorium GLBB • Mobil</span>
+          <h2>Simulasi Gerak Lurus Berubah Beraturan (GLBB)</h2>
         </div>
-        <p class="formula-chip">Rumus: <span class="math-txt">vₜ = v₀ + at</span> &nbsp;|&nbsp; <span class="math-txt">s = v₀t + ½at²</span> &nbsp;|&nbsp; <span class="math-txt">vₜ² = v₀² + 2as</span></p>
+        <div class="formula-bar">Rumus: vₜ = v₀ + at &nbsp;|&nbsp; s = v₀t + ½at² &nbsp;|&nbsp; vₜ² = v₀² + 2as</div>
       </div>
 
-      <div class="canvas-frame">
-        <canvas id="glbbCanvas" width="900" height="300"></canvas>
+      <div class="canvas-stage">
+        <canvas id="glbbCanvas" class="sim-canvas" width="1100" height="290"></canvas>
       </div>
 
-      <div class="telemetry-strip">
-        <div class="telem-item"><span>Kecepatan Awal (v₀)</span><strong id="glbbV0Display">10.00 m/s</strong></div>
-        <div class="telem-item"><span>Kecepatan Akhir (vₜ)</span><strong id="glbbVtDisplay">10.00 m/s</strong></div>
-        <div class="telem-item"><span>Percepatan (a)</span><strong id="glbbAccDisplay">2.00 m/s²</strong></div>
-        <div class="telem-item"><span>Jarak Tempuh (s)</span><strong id="glbbDistDisplay">0.00 m</strong></div>
-        <div class="telem-item"><span>Waktu (t)</span><strong id="glbbTimeDisplay">0.00 s</strong></div>
-      </div>
-
-      <div class="control-bar">
-        <div class="mode-toggle-row">
-          <button id="modeAccelBtn" class="mode-pill active" type="button">GLBB Dipercepat</button>
-          <button id="modeDecelBtn" class="mode-pill" type="button">GLBB Diperlambat</button>
+      <div class="telemetry-grid">
+        <div class="tele-box">
+          <span class="tele-label">Kecepatan Awal (v₀)</span>
+          <span class="tele-val" id="glbbV0Text">10.00 m/s</span>
         </div>
+        <div class="tele-box">
+          <span class="tele-label">Kecepatan Akhir (vₜ)</span>
+          <span class="tele-val" id="glbbVtText">10.00 m/s</span>
+        </div>
+        <div class="tele-box">
+          <span class="tele-label">Percepatan (a)</span>
+          <span class="tele-val" id="glbbAText">+2.00 m/s²</span>
+        </div>
+        <div class="tele-box">
+          <span class="tele-label">Jarak Tempuh (s)</span>
+          <span class="tele-val" id="glbbSText">0.00 m</span>
+        </div>
+        <div class="tele-box">
+          <span class="tele-label">Waktu (t)</span>
+          <span class="tele-val" id="glbbTText">0.00 s</span>
+        </div>
+      </div>
 
-        <div class="sliders-two-col">
-          <div class="slider-box">
-            <div class="slider-top">
-              <label for="glbbV0Slider">Kecepatan Awal (v₀)</label>
+      <div class="controls-panel">
+        <div class="slider-group">
+          <div class="mode-switch">
+            <button class="mode-btn active" id="btnAccel" onclick="setGlbbMode('accel')">🚀 GLBB Dipercepat</button>
+            <button class="mode-btn" id="btnDecel" onclick="setGlbbMode('decel')">🛑 GLBB Diperlambat</button>
+          </div>
+          <div class="slider-item">
+            <label>
+              <span>Kecepatan Awal (v₀)</span>
               <span id="glbbV0Label">10.0 m/s</span>
-            </div>
-            <input id="glbbV0Slider" type="range" min="0" max="35" step="0.5" value="10" />
+            </label>
+            <input type="range" id="glbbV0Slider" min="0" max="40" step="0.5" value="10" oninput="updateGlbbSetting()">
           </div>
-
-          <div class="slider-box">
-            <div class="slider-top">
-              <label id="glbbAccLabelTitle" for="glbbAccSlider">Percepatan (a)</label>
-              <span id="glbbAccLabel">+2.0 m/s²</span>
-            </div>
-            <input id="glbbAccSlider" type="range" min="0.5" max="8" step="0.5" value="2" />
+          <div class="slider-item">
+            <label>
+              <span>Percepatan (a)</span>
+              <span id="glbbALabel">+2.0 m/s²</span>
+            </label>
+            <input type="range" id="glbbASlider" min="0.5" max="8" step="0.5" value="2" oninput="updateGlbbSetting()">
           </div>
         </div>
-
-        <div class="sim-buttons">
-          <button id="glbbPlayBtn" class="sim-btn btn-play" type="button">PLAY</button>
-          <button id="glbbPauseBtn" class="sim-btn btn-pause" type="button">PAUSE</button>
-          <button id="glbbResumeBtn" class="sim-btn btn-resume" type="button">RESUME</button>
-          <button id="glbbResetBtn" class="sim-btn btn-reset" type="button">RESET</button>
+        <div class="playback-btns">
+          <button class="btn btn-play" onclick="glbbControl('play')">▶ PLAY</button>
+          <button class="btn btn-pause" onclick="glbbControl('pause')">⏸ PAUSE</button>
+          <button class="btn btn-resume" onclick="glbbControl('resume')">⏯ RESUME</button>
+          <button class="btn btn-reset" onclick="glbbControl('reset')">↺ RESET</button>
         </div>
       </div>
 
-      <div class="mini-charts-row">
-        <div class="mini-chart-panel">
-          <div class="mini-chart-title">Grafik Posisi – Waktu (s-t)</div>
-          <canvas id="glbbChartST" width="280" height="150"></canvas>
+      <div class="mini-charts">
+        <div class="chart-card">
+          <h4>Grafik Posisi – Waktu (s-t)</h4>
+          <canvas id="glbbChartS" width="340" height="150"></canvas>
         </div>
-        <div class="mini-chart-panel">
-          <div class="mini-chart-title">Grafik Kecepatan – Waktu (v-t)</div>
-          <canvas id="glbbChartVT" width="280" height="150"></canvas>
+        <div class="chart-card">
+          <h4>Grafik Kecepatan – Waktu (v-t)</h4>
+          <canvas id="glbbChartV" width="340" height="150"></canvas>
         </div>
-        <div class="mini-chart-panel">
-          <div class="mini-chart-title">Grafik Percepatan – Waktu (a-t)</div>
-          <canvas id="glbbChartAT" width="280" height="150"></canvas>
+        <div class="chart-card">
+          <h4>Grafik Percepatan – Waktu (a-t)</h4>
+          <canvas id="glbbChartA" width="340" height="150"></canvas>
         </div>
       </div>
     </section>
 
-    <!-- HALAMAN MATERI DAN RUMUS -->
-    <section id="page-materi" class="page" aria-labelledby="materiTitle">
-      <div class="section-head">
-        <div>
-          <span class="tag-pill tag-lavender">Panduan Konsep &amp; Rumus</span>
-          <h2 id="materiTitle">Materi Pembelajaran GLB &amp; GLBB</h2>
-        </div>
-      </div>
-      <div id="materiContent" class="prose-flow"></div>
-    </section>
-
-    <!-- HALAMAN GRAFIK INTERAKTIF -->
-    <section id="page-grafik" class="page" aria-labelledby="grafikTitle">
-      <div class="section-head">
-        <div>
-          <span class="tag-pill tag-sky">Analisis Grafik Kinematika</span>
-          <h2 id="grafikTitle">Grafik Interaktif s-t, v-t, dan a-t</h2>
-        </div>
-      </div>
-
-      <div class="control-bar">
-        <div class="grafik-top-controls">
-          <div class="mode-toggle-row">
-            <button id="grafikSourceGLB" class="mode-pill active" type="button">Sumber: Simulasi GLB</button>
-            <button id="grafikSourceGLBB" class="mode-pill" type="button">Sumber: Simulasi GLBB</button>
-          </div>
-          <div class="sim-buttons">
-            <button id="grafikPlayBtn" class="sim-btn btn-play" type="button">PLAY</button>
-            <button id="grafikPauseBtn" class="sim-btn btn-pause" type="button">PAUSE</button>
-            <button id="grafikResumeBtn" class="sim-btn btn-resume" type="button">RESUME</button>
-            <button id="grafikResetBtn" class="sim-btn btn-reset" type="button">RESET</button>
+    <!-- MATERI PEMBELAJARAN -->
+    <section id="materi" class="lab-card">
+      <span class="pill-tag" style="background:#dcfce7;color:#15803d;">Panduan Konsep &amp; Rumus</span>
+      <h2>Materi Pembelajaran GLB &amp; GLBB</h2>
+      <div class="materi-grid">
+        <div class="materi-box">
+          <h3>1. Gerak Lurus Beraturan (GLB)</h3>
+          <ul>
+            <li>Lintasan berupa garis lurus dengan <strong>kecepatan tetap (v = konstan)</strong>.</li>
+            <li>Percepatan benda bernilai nol (<strong>a = 0 m/s²</strong>).</li>
+            <li>Rumus utama: <strong>s = v × t</strong>.</li>
+            <li>Grafik <strong>s–t</strong> berbentuk garis lurus miring, sedangkan grafik <strong>v–t</strong> berbentuk garis lurus mendatar.</li>
+          </ul>
+          <div class="example-box">
+            <strong>Contoh Soal:</strong> Kereta melaju konstan 20 m/s selama 15 sekon. Jarak tempuhnya adalah <em>s = 20 × 15 = 300 meter</em>.
           </div>
         </div>
-      </div>
 
-      <div class="grafik-stack">
-        <div class="grafik-block">
-          <div class="grafik-header">
-            <h3>Grafik Posisi terhadap Waktu (s – t)</h3>
-            <span class="grafik-live-val" id="liveSTVal">s = 0.00 m | t = 0.00 s</span>
+        <div class="materi-box">
+          <h3>2. Gerak Lurus Berubah Beraturan (GLBB)</h3>
+          <ul>
+            <li>Lintasan lurus dengan <strong>percepatan tetap (a = konstan ≠ 0)</strong>.</li>
+            <li><strong>GLBB Dipercepat (a &gt; 0):</strong> kecepatan bertambah secara teratur setiap detik.</li>
+            <li><strong>GLBB Diperlambat (a &lt; 0):</strong> kecepatan berkurang hingga benda dapat berhenti (vₜ = 0).</li>
+            <li>Persamaan utama: <strong>vₜ = v₀ + at</strong>, <strong>s = v₀t + ½at²</strong>, dan <strong>vₜ² = v₀² + 2as</strong>.</li>
+          </ul>
+          <div class="example-box" style="border-left-color:#f97316;">
+            <strong>Contoh Soal:</strong> Mobil bergerak dengan v₀ = 10 m/s dipercepat 2 m/s² selama 5 s. Kecepatan akhirnya <em>vₜ = 10 + 2(5) = 20 m/s</em>.
           </div>
-          <canvas id="mainChartST" width="840" height="210"></canvas>
-          <p class="grafik-caption" id="descST">Menunjukkan perubahan posisi/jarak (m) terhadap waktu (s).</p>
-        </div>
-
-        <div class="grafik-block">
-          <div class="grafik-header">
-            <h3>Grafik Kecepatan terhadap Waktu (v – t)</h3>
-            <span class="grafik-live-val" id="liveVTVal">v = 0.00 m/s | t = 0.00 s</span>
-          </div>
-          <canvas id="mainChartVT" width="840" height="210"></canvas>
-          <p class="grafik-caption" id="descVT">Menunjukkan perubahan kecepatan (m/s) terhadap waktu (s).</p>
-        </div>
-
-        <div class="grafik-block">
-          <div class="grafik-header">
-            <h3>Grafik Percepatan terhadap Waktu (a – t)</h3>
-            <span class="grafik-live-val" id="liveATVal">a = 0.00 m/s² | t = 0.00 s</span>
-          </div>
-          <canvas id="mainChartAT" width="840" height="210"></canvas>
-          <p class="grafik-caption" id="descAT">Menunjukkan nilai percepatan konstan (m/s²) terhadap waktu (s).</p>
         </div>
       </div>
     </section>
 
-    <!-- HALAMAN LATIHAN SOAL -->
-    <section id="page-latihan" class="page" aria-labelledby="latihanTitle">
-      <div class="section-head">
-        <div>
-          <span class="tag-pill tag-butter">Evaluasi Mandiri • 15 Soal</span>
-          <h2 id="latihanTitle">Latihan Soal GLB &amp; GLBB</h2>
+    <!-- GRAFIK INTERAKTIF -->
+    <section id="grafik" class="lab-card">
+      <span class="pill-tag" style="background:#f3e8ff;color:#6d28d9;">Analisis Grafik Kinematika</span>
+      <h2>Grafik Interaktif s-t, v-t, dan a-t</h2>
+
+      <div class="graph-toolbar">
+        <div class="source-tabs">
+          <button class="source-btn active" id="srcGlbBtn" onclick="setGraphSource('glb')">Sumber: Simulasi GLB</button>
+          <button class="source-btn" id="srcGlbbBtn" onclick="setGraphSource('glbb')">Sumber: Simulasi GLBB</button>
         </div>
-        <div class="score-badge" id="quizProgressBadge">Terjawab: 0 / 15</div>
+        <div class="playback-btns">
+          <button class="btn btn-play" onclick="activeGraphControl('play')">▶ PLAY</button>
+          <button class="btn btn-pause" onclick="activeGraphControl('pause')">⏸ PAUSE</button>
+          <button class="btn btn-resume" onclick="activeGraphControl('resume')">⏯ RESUME</button>
+          <button class="btn btn-reset" onclick="activeGraphControl('reset')">↺ RESET</button>
+        </div>
       </div>
 
-      <div id="quizContainer" class="quiz-flow"></div>
+      <div class="mini-charts">
+        <div class="chart-card">
+          <h3>Grafik Posisi terhadap Waktu (s – t)</h3>
+          <div id="bigReadoutS" style="font-weight:700;font-size:0.85rem;color:var(--primary);margin-bottom:0.3rem;">s = 0.00 m | t = 0.00 s</div>
+          <canvas id="bigChartS" width="340" height="190"></canvas>
+          <p style="font-size:0.8rem;color:var(--muted);margin-top:0.4rem;">Menunjukkan perubahan posisi/jarak (m) terhadap waktu (s).</p>
+        </div>
+        <div class="chart-card">
+          <h3>Grafik Kecepatan terhadap Waktu (v – t)</h3>
+          <div id="bigReadoutV" style="font-weight:700;font-size:0.85rem;color:#10b981;margin-bottom:0.3rem;">v = 0.00 m/s | t = 0.00 s</div>
+          <canvas id="bigChartV" width="340" height="190"></canvas>
+          <p style="font-size:0.8rem;color:var(--muted);margin-top:0.4rem;">Menunjukkan perubahan kecepatan (m/s) terhadap waktu (s).</p>
+        </div>
+        <div class="chart-card">
+          <h3>Grafik Percepatan terhadap Waktu (a – t)</h3>
+          <div id="bigReadoutA" style="font-weight:700;font-size:0.85rem;color:#f97316;margin-bottom:0.3rem;">a = 0.00 m/s² | t = 0.00 s</div>
+          <canvas id="bigChartA" width="340" height="190"></canvas>
+          <p style="font-size:0.8rem;color:var(--muted);margin-top:0.4rem;">Menunjukkan nilai percepatan konstan (m/s²) terhadap waktu (s).</p>
+        </div>
+      </div>
+    </section>
 
-      <div id="quizSummaryBox" class="quiz-summary" style="display: none;">
-        <h3>Hasil Latihan Soal</h3>
-        <p id="quizScoreText" class="score-big"></p>
-        <p id="quizFeedbackText" class="score-sub"></p>
-        <button id="btnRetryQuiz" class="btn-primary-soft" type="button">ULANGI LATIHAN</button>
+    <!-- LATIHAN SOAL -->
+    <section id="latihan" class="lab-card">
+      <div class="lab-header">
+        <div>
+          <span class="pill-tag" style="background:#fef9c3;color:#a16207;">Evaluasi Mandiri • 15 Soal</span>
+          <h2>Latihan Soal GLB &amp; GLBB</h2>
+        </div>
+        <div class="formula-bar" id="quizProgress">Terjawab: 0 / 15</div>
+      </div>
+
+      <div id="quizContainer"></div>
+
+      <div class="quiz-summary">
+        <div>
+          <h3>Hasil Latihan Soal</h3>
+          <p id="quizScoreText" style="color:var(--muted);font-weight:600;">Jawab semua pertanyaan di atas untuk melihat nilai akhir Anda.</p>
+        </div>
+        <button class="btn btn-primary" onclick="renderQuiz()">↺ ULANGI LATIHAN</button>
       </div>
     </section>
   </main>
 
-  <footer class="footer-note">
-    <span>MOTION LAB – Virtual Laboratory of Straight Motion • Media Pembelajaran Fisika SMA</span>
+  <footer>
+    MOTION LAB – Virtual Laboratory of Straight Motion • Media Pembelajaran Fisika SMA
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    /* ========================
+       1. NARATOR SUARA (WEB SPEECH API)
+    ======================== */
+    let isMuted = false;
+    const narrationText =
+      "Selamat datang di Motion Lab, Laboratorium Virtual Fisika SMA untuk materi Gerak Lurus Beraturan dan Gerak Lurus Berubah Beraturan. " +
+      "Pada simulasi GLB, kereta api bergerak dengan kecepatan tetap sehingga percepatannya bernilai nol. " +
+      "Sedangkan pada simulasi GLBB, mobil mengalami percepatan atau perlambatan tetap yang memengaruhi perubahan kecepatannya setiap detik.";
+
+    function playVoice() {
+      if (isMuted || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(narrationText);
+      utter.lang = 'id-ID';
+      utter.rate = 1.0;
+      utter.onstart = () => document.getElementById('voiceStatus').textContent = '🔊 Narator sedang berbicara...';
+      utter.onend = () => document.getElementById('voiceStatus').textContent = '🎙️ Narator Suara Siap (Bahasa Indonesia)';
+      window.speechSynthesis.speak(utter);
+    }
+    function pauseVoice() {
+      if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+        document.getElementById('voiceStatus').textContent = '⏸ Narator dijeda';
+      }
+    }
+    function stopVoice() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        document.getElementById('voiceStatus').textContent = '🎙️ Narator Suara Siap (Bahasa Indonesia)';
+      }
+    }
+    function toggleMute() {
+      isMuted = !isMuted;
+      if (isMuted) stopVoice();
+      document.getElementById('muteBtn').textContent = isMuted ? '🔊 UNMUTE' : '🔇 MUTE';
+    }
+
+    /* ========================
+       2. CARTOON CANVAS RENDERER HELPERS
+    ======================== */
+    function drawCartoonBackdrop(ctx, w, h, distanceMeters, mode) {
+      // Sky gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+      sky.addColorStop(0, '#38bdf8');
+      sky.addColorStop(0.65, '#bae6fd');
+      sky.addColorStop(1, '#e0f2fe');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Sun
+      ctx.save();
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.45)';
+      ctx.beginPath(); ctx.arc(w - 95, 52, 36, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath(); ctx.arc(w - 95, 52, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Parallax Clouds (slow)
+      const cloudShift = (distanceMeters * 3) % (w + 260);
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      for (let i = 0; i < 4; i++) {
+        let cx = ((i * 310 - cloudShift) % (w + 260));
+        if (cx < -130) cx += (w + 260);
+        const cy = 42 + (i % 2) * 24;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+        ctx.arc(cx + 22, cy - 5, 23, 0, Math.PI * 2);
+        ctx.arc(cx + 46, cy + 2, 17, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Parallax Mountains (very slow)
+      const mtnShift = (distanceMeters * 4) % 600;
+      for (let x = -mtnShift - 300; x < w + 300; x += 300) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.beginPath();
+        ctx.moveTo(x, h * 0.68);
+        ctx.lineTo(x + 110, 72);
+        ctx.lineTo(x + 220, h * 0.68);
+        ctx.closePath();
+        ctx.fill();
+
+        // Snow cap
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.moveTo(x + 110, 72);
+        ctx.lineTo(x + 83, 102);
+        ctx.lineTo(x + 98, 107);
+        ctx.lineTo(x + 110, 97);
+        ctx.lineTo(x + 123, 108);
+        ctx.lineTo(x + 137, 102);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Parallax Green Hills (medium)
+      const hillShift = (distanceMeters * 10) % 480;
+      ctx.fillStyle = '#4ade80';
+      for (let x = -hillShift - 240; x < w + 240; x += 240) {
+        ctx.beginPath();
+        ctx.arc(x + 120, h * 0.78, 145, Math.PI, 0);
+        ctx.fill();
+      }
+
+      // Trees & Electric Poles (faster)
+      const propShift = (distanceMeters * 22) % 260;
+      for (let x = -propShift; x < w + 100; x += 260) {
+        // Cartoon Tree
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(x + 40, h * 0.54, 9, 32);
+        ctx.fillStyle = '#16a34a';
+        ctx.beginPath(); ctx.arc(x + 44, h * 0.51, 20, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#22c55e';
+        ctx.beginPath(); ctx.arc(x + 38, h * 0.49, 13, 0, Math.PI * 2); ctx.fill();
+
+        // Catenary / Street Pole
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(x + 165, h * 0.34);
+        ctx.lineTo(x + 165, h * 0.68);
+        ctx.moveTo(x + 152, h * 0.36);
+        ctx.lineTo(x + 178, h * 0.36);
+        ctx.stroke();
+      }
+
+      // Ground / Track / Road
+      if (mode === 'train') {
+        // Grass embankment
+        ctx.fillStyle = '#10b981';
+        ctx.fillRect(0, h * 0.66, w, h * 0.34);
+        // Gravel ballast
+        ctx.fillStyle = '#64748b';
+        ctx.fillRect(0, h * 0.73, w, 24);
+        // Wooden sleepers moving with distance
+        const sleeperShift = (distanceMeters * 30) % 36;
+        ctx.fillStyle = '#78350f';
+        for (let x = -sleeperShift; x < w + 36; x += 36) {
+          ctx.fillRect(x, h * 0.74, 18, 12);
+        }
+        // Steel Rail
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(0, h * 0.73, w, 5);
+      } else {
+        // Grass verge
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(0, h * 0.65, w, 16);
+        // Asphalt road
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(0, h * 0.70, w, h * 0.30);
+        // Dashed lane markings moving with distance
+        const dashShift = (distanceMeters * 30) % 90;
+        ctx.fillStyle = '#facc15';
+        for (let x = -dashShift; x < w + 90; x += 90) {
+          ctx.fillRect(x, h * 0.83, 48, 6);
+        }
+      }
+
+      // Distance Milestone Markers every 25m
+      const pxPerMeter = 30;
+      const startM = Math.floor(distanceMeters / 25) * 25;
+      for (let m = startM - 25; m <= startM + 75; m += 25) {
+        if (m < 0) continue;
+        const screenX = 240 + (m - distanceMeters) * pxPerMeter;
+        if (screenX > -40 && screenX < w + 40) {
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(screenX - 22, h * 0.88, 44, 22, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 11px Plus Jakarta Sans, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(m + 'm', screenX, h * 0.88 + 15);
+        }
+      }
+    }
+
+    function drawWheel(ctx, cx, cy, r, angle) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      // Rim
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.52, 0, Math.PI * 2); ctx.fill();
+      // Spokes to make rotation clearly visible
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.5, 0); ctx.lineTo(r * 0.5, 0);
+      ctx.moveTo(0, -r * 0.5); ctx.lineTo(0, r * 0.5);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawCartoonTrain(ctx, x, y, v, distanceMeters, timeSec) {
+      const bounce = v > 0 ? Math.sin(timeSec * 18) * 1.4 : 0;
+      ctx.save();
+      ctx.translate(x, y + bounce);
+
+      // Speed wind lines when moving
+      if (v > 0.5) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        const offset = (timeSec * 140) % 30;
+        ctx.beginPath();
+        ctx.moveTo(-55 - offset, 22); ctx.lineTo(-15 - offset, 22);
+        ctx.moveTo(-75 - offset, 42); ctx.lineTo(-25 - offset, 42);
+        ctx.stroke();
+      }
+
+      // Pantograph
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(115, 0); ctx.lineTo(130, -14); ctx.lineTo(145, 0);
+      ctx.moveTo(120, -14); ctx.lineTo(140, -14);
+      ctx.stroke();
+
+      // Passenger Coach
+      ctx.fillStyle = '#2563eb';
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, 145, 58, 12);
+      ctx.fill(); ctx.stroke();
+
+      // Stripe
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(2, 34, 141, 8);
+
+      // Windows
+      for (let wx = 16; wx <= 104; wx += 42) {
+        ctx.fillStyle = '#e0f2fe';
+        ctx.beginPath(); ctx.roundRect(wx, 10, 28, 18, 5); ctx.fill(); ctx.stroke();
+      }
+
+      // Coupler
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(145, 36, 12, 10);
+
+      // Aerodynamic Locomotive
+      ctx.fillStyle = '#1d4ed8';
+      ctx.beginPath();
+      ctx.moveTo(157, 0);
+      ctx.lineTo(275, 0);
+      ctx.quadraticCurveTo(322, 0, 336, 44);
+      ctx.quadraticCurveTo(338, 58, 322, 58);
+      ctx.lineTo(157, 58);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Yellow accent stripe
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.moveTo(159, 34); ctx.lineTo(332, 34); ctx.lineTo(335, 42); ctx.lineTo(159, 42);
+      ctx.closePath(); ctx.fill();
+
+      // Cockpit glass
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.moveTo(265, 8); ctx.lineTo(302, 8); ctx.lineTo(320, 30); ctx.lineTo(265, 30);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(125, 211, 252, 0.55)';
+      ctx.beginPath();
+      ctx.moveTo(270, 11); ctx.lineTo(296, 11); ctx.lineTo(304, 21); ctx.lineTo(270, 21);
+      ctx.closePath(); ctx.fill();
+
+      // Locomotive windows
+      for (let wx = 174; wx <= 220; wx += 44) {
+        ctx.fillStyle = '#e0f2fe';
+        ctx.beginPath(); ctx.roundRect(wx, 10, 30, 18, 5); ctx.fill(); ctx.stroke();
+      }
+
+      // Headlight beam
+      if (v > 0) {
+        const beam = ctx.createLinearGradient(334, 48, 430, 48);
+        beam.addColorStop(0, 'rgba(254, 240, 138, 0.7)');
+        beam.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(334, 44); ctx.lineTo(430, 28); ctx.lineTo(430, 68); ctx.lineTo(334, 52);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath(); ctx.arc(328, 48, 5, 0, Math.PI * 2); ctx.fill();
+
+      // Rotating Wheels
+      const wheelAngle = (distanceMeters * 30) / 10;
+      [32, 112, 188, 286].forEach(wx => drawWheel(ctx, wx, 62, 10, wheelAngle));
+
+      ctx.restore();
+    }
+
+    function drawCartoonCar(ctx, x, y, v, a, distanceMeters, timeSec) {
+      // Pitch tilt: nose up when accelerating, nose down when braking
+      const pitch = Math.max(-0.08, Math.min(0.08, -a * 0.012 * (v > 0.1 ? 1 : 0)));
+      const vibration = v > 0.5 ? Math.sin(timeSec * 24) * 1.1 : 0;
+
+      ctx.save();
+      ctx.translate(x + 95, y + 48 + vibration);
+      ctx.rotate(pitch);
+      ctx.translate(-95, -48);
+
+      // Exhaust flame when accelerating (a > 0 and moving)
+      if (a > 0 && v > 0.2) {
+        const flicker = 12 + Math.sin(timeSec * 45) * 6;
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath();
+        ctx.moveTo(0, 36); ctx.lineTo(-flicker - 14, 41); ctx.lineTo(0, 46);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.moveTo(0, 38); ctx.lineTo(-flicker, 41); ctx.lineTo(0, 44);
+        ctx.closePath(); ctx.fill();
+      }
+
+      // Speed lines
+      if (v > 2) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.8)';
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-45, 16); ctx.lineTo(-12, 16);
+        ctx.moveTo(-60, 32); ctx.lineTo(-20, 32);
+        ctx.stroke();
+      }
+
+      // Cabin roof
+      ctx.fillStyle = '#ea580c';
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(38, 22);
+      ctx.lineTo(64, 2);
+      ctx.lineTo(124, 2);
+      ctx.lineTo(152, 22);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Side windows
+      ctx.fillStyle = '#e0f2fe';
+      ctx.beginPath();
+      ctx.moveTo(68, 6); ctx.lineTo(93, 6); ctx.lineTo(93, 21); ctx.lineTo(48, 21);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(99, 6); ctx.lineTo(121, 6); ctx.lineTo(141, 21); ctx.lineTo(99, 21);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      // Main Sport Body
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath();
+      ctx.moveTo(6, 22);
+      ctx.lineTo(175, 22);
+      ctx.quadraticCurveTo(194, 22, 196, 38);
+      ctx.lineTo(196, 48);
+      ctx.lineTo(4, 48);
+      ctx.quadraticCurveTo(0, 48, 0, 35);
+      ctx.quadraticCurveTo(0, 22, 6, 22);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // White racing stripe
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(6, 33, 188, 5);
+
+      // Taillight (glows bright red when braking a < 0)
+      ctx.fillStyle = a < 0 ? '#ff1e1e' : '#b91c1c';
+      ctx.fillRect(1, 26, 6, 10);
+      if (a < 0 && v > 0.1) {
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.45)';
+        ctx.beginPath(); ctx.arc(2, 31, 14, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Headlight
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath(); ctx.ellipse(190, 31, 4, 6, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.restore();
+
+      // Wheels (drawn un-tilted on road surface)
+      const wheelAngle = (distanceMeters * 30) / 16;
+      drawWheel(ctx, x + 44, y + 50, 16, wheelAngle);
+      drawWheel(ctx, x + 150, y + 50, 16, wheelAngle);
+    }
+
+    /* ========================
+       3. MINI KINEMATICS CHART DRAWER
+    ======================== */
+    function drawKinematicsChart(canvasId, points, yKey, color, yLabel, minYDefault = 0, maxYDefault = 10) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 42, padR = 14, padT = 14, padB = 26;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      // Grid & Axes
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const gy = padT + (plotH * i) / 4;
+        ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(w - padR, gy); ctx.stroke();
+      }
+
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, h - padB);
+      ctx.lineTo(w - padR, h - padB);
+      ctx.stroke();
+
+      let maxT = 10;
+      let minY = minYDefault;
+      let maxY = maxYDefault;
+
+      if (points.length > 0) {
+        maxT = Math.max(10, points[points.length - 1].t);
+        const vals = points.map(p => p[yKey]);
+        minY = Math.min(minYDefault, ...vals);
+        maxY = Math.max(maxYDefault, ...vals);
+        if (maxY - minY < 1) maxY = minY + 1;
+      }
+
+      // Labels
+      ctx.fillStyle = '#475569';
+      ctx.font = '10px Plus Jakarta Sans, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(maxY.toFixed(1), padL - 5, padT + 8);
+      ctx.fillText(minY.toFixed(1), padL - 5, h - padB);
+      ctx.textAlign = 'center';
+      ctx.fillText('t (s)', w - 20, h - 6);
+      ctx.fillText(yLabel, 20, 11);
+
+      if (points.length < 2) return;
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      points.forEach((pt, idx) => {
+        const px = padL + (pt.t / maxT) * plotW;
+        const py = h - padB - ((pt[yKey] - minY) / (maxY - minY)) * plotH;
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+    }
+
+    /* ========================
+       4. SIMULATION STATE & LOOP
+    ======================== */
+    const glbState = {
+      running: false,
+      vKmh: 72,
+      v: 20,
+      s: 0,
+      t: 0,
+      history: [{ t: 0, s: 0, v: 20, a: 0 }]
+    };
+
+    const glbbState = {
+      running: false,
+      mode: 'accel', // 'accel' | 'decel'
+      v0: 10,
+      vt: 10,
+      aMag: 2,
+      a: 2,
+      s: 0,
+      t: 0,
+      history: [{ t: 0, s: 0, v: 10, a: 2 }]
+    };
+
+    let graphSource = 'glb';
+
+    function updateGlbSetting() {
+      const kmh = parseFloat(document.getElementById('glbSpeedSlider').value);
+      glbState.vKmh = kmh;
+      glbState.v = kmh / 3.6;
+      document.getElementById('glbSliderLabel').textContent = `${kmh} km/jam (${glbState.v.toFixed(2)} m/s)`;
+      if (!glbState.running && glbState.t === 0) {
+        glbState.history = [{ t: 0, s: 0, v: glbState.v, a: 0 }];
+        syncGlbUI();
+      }
+    }
+
+    function glbControl(action) {
+      if (action === 'play') {
+        if (glbState.t > 0) glbControl('reset');
+        glbState.running = true;
+      } else if (action === 'pause') {
+        glbState.running = false;
+      } else if (action === 'resume') {
+        glbState.running = true;
+      } else if (action === 'reset') {
+        glbState.running = false;
+        glbState.s = 0;
+        glbState.t = 0;
+        glbState.history = [{ t: 0, s: 0, v: glbState.v, a: 0 }];
+        syncGlbUI();
+      }
+    }
+
+    function setGlbbMode(mode) {
+      glbbState.mode = mode;
+      document.getElementById('btnAccel').classList.toggle('active', mode === 'accel');
+      document.getElementById('btnDecel').classList.toggle('active', mode === 'decel');
+      updateGlbbSetting();
+    }
+
+    function updateGlbbSetting() {
+      const v0 = parseFloat(document.getElementById('glbbV0Slider').value);
+      const aMag = parseFloat(document.getElementById('glbbASlider').value);
+      const aSigned = glbbState.mode === 'accel' ? aMag : -aMag;
+
+      glbbState.v0 = v0;
+      glbbState.aMag = aMag;
+      glbbState.a = aSigned;
+
+      document.getElementById('glbbV0Label').textContent = `${v0.toFixed(1)} m/s`;
+      document.getElementById('glbbALabel').textContent = `${aSigned >= 0 ? '+' : ''}${aSigned.toFixed(1)} m/s²`;
+
+      if (!glbbState.running && glbbState.t === 0) {
+        glbbState.vt = v0;
+        glbbState.history = [{ t: 0, s: 0, v: v0, a: aSigned }];
+        syncGlbbUI();
+      }
+    }
+
+    function glbbControl(action) {
+      if (action === 'play') {
+        if (glbbState.t > 0) glbbControl('reset');
+        glbbState.running = true;
+      } else if (action === 'pause') {
+        glbbState.running = false;
+      } else if (action === 'resume') {
+        if (glbbState.mode === 'decel' && glbbState.vt <= 0) return;
+        glbbState.running = true;
+      } else if (action === 'reset') {
+        glbbState.running = false;
+        glbbState.s = 0;
+        glbbState.t = 0;
+        glbbState.vt = glbbState.v0;
+        glbbState.history = [{ t: 0, s: 0, v: glbbState.v0, a: glbbState.a }];
+        syncGlbbUI();
+      }
+    }
+
+    function setGraphSource(src) {
+      graphSource = src;
+      document.getElementById('srcGlbBtn').classList.toggle('active', src === 'glb');
+      document.getElementById('srcGlbbBtn').classList.toggle('active', src === 'glbb');
+      syncBigGraphs();
+    }
+
+    function activeGraphControl(action) {
+      if (graphSource === 'glb') glbControl(action);
+      else glbbControl(action);
+    }
+
+    function syncGlbUI() {
+      const displayV = glbState.running || glbState.t > 0 ? glbState.v : 0;
+      const displayKmh = glbState.running || glbState.t > 0 ? glbState.vKmh : 0;
+      document.getElementById('glbVText').textContent = `${displayV.toFixed(2)} m/s (${displayKmh.toFixed(0)} km/jam)`;
+      document.getElementById('glbSText').textContent = `${glbState.s.toFixed(2)} m`;
+      document.getElementById('glbTText').textContent = `${glbState.t.toFixed(2)} s`;
+
+      drawKinematicsChart('glbChartS', glbState.history, 's', '#2563eb', 's (m)', 0, 100);
+      drawKinematicsChart('glbChartV', glbState.history, 'v', '#10b981', 'v (m/s)', 0, 40);
+      drawKinematicsChart('glbChartA', glbState.history, 'a', '#f97316', 'a (m/s²)', -5, 5);
+      if (graphSource === 'glb') syncBigGraphs();
+    }
+
+    function syncGlbbUI() {
+      document.getElementById('glbbV0Text').textContent = `${glbbState.v0.toFixed(2)} m/s`;
+      document.getElementById('glbbVtText').textContent = `${glbbState.vt.toFixed(2)} m/s`;
+      document.getElementById('glbbAText').textContent = `${glbbState.a >= 0 ? '+' : ''}${glbbState.a.toFixed(2)} m/s²`;
+      document.getElementById('glbbSText').textContent = `${glbbState.s.toFixed(2)} m`;
+      document.getElementById('glbbTText').textContent = `${glbbState.t.toFixed(2)} s`;
+
+      drawKinematicsChart('glbbChartS', glbbState.history, 's', '#2563eb', 's (m)', 0, 100);
+      drawKinematicsChart('glbbChartV', glbbState.history, 'v', '#10b981', 'v (m/s)', 0, 40);
+      drawKinematicsChart('glbbChartA', glbbState.history, 'a', '#f97316', 'a (m/s²)', -8, 8);
+      if (graphSource === 'glbb') syncBigGraphs();
+    }
+
+    function syncBigGraphs() {
+      const st = graphSource === 'glb' ? glbState : glbbState;
+      const curV = graphSource === 'glb' ? (st.running || st.t > 0 ? st.v : 0) : st.vt;
+      const curA = graphSource === 'glb' ? 0 : st.a;
+
+      document.getElementById('bigReadoutS').textContent = `s = ${st.s.toFixed(2)} m | t = ${st.t.toFixed(2)} s`;
+      document.getElementById('bigReadoutV').textContent = `v = ${curV.toFixed(2)} m/s | t = ${st.t.toFixed(2)} s`;
+      document.getElementById('bigReadoutA').textContent = `a = ${curA.toFixed(2)} m/s² | t = ${st.t.toFixed(2)} s`;
+
+      drawKinematicsChart('bigChartS', st.history, 's', '#2563eb', 's (m)', 0, 100);
+      drawKinematicsChart('bigChartV', st.history, 'v', '#10b981', 'v (m/s)', 0, 40);
+      drawKinematicsChart('bigChartA', st.history, 'a', '#f97316', 'a (m/s²)', -8, 8);
+    }
+
+    let lastTimestamp = null;
+    function animate(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+      lastTimestamp = timestamp;
+
+      // Update GLB
+      if (glbState.running) {
+        glbState.t += dt;
+        glbState.s = glbState.v * glbState.t;
+        if (glbState.history.length === 0 || glbState.t - glbState.history[glbState.history.length - 1].t >= 0.1) {
+          glbState.history.push({ t: glbState.t, s: glbState.s, v: glbState.v, a: 0 });
+        }
+        syncGlbUI();
+      }
+
+      // Update GLBB
+      if (glbbState.running) {
+        const nextT = glbbState.t + dt;
+        const nextVt = glbbState.v0 + glbbState.a * nextT;
+        if (glbbState.mode === 'decel' && nextVt <= 0) {
+          // Stop smoothly at v = 0
+          const stopT = glbbState.a !== 0 ? -glbbState.v0 / glbbState.a : glbbState.t;
+          glbbState.t = Math.max(glbbState.t, stopT);
+          glbbState.vt = 0;
+          glbbState.s = glbbState.v0 * glbbState.t + 0.5 * glbbState.a * glbbState.t * glbbState.t;
+          glbbState.running = false;
+        } else {
+          glbbState.t = nextT;
+          glbbState.vt = nextVt;
+          glbbState.s = glbbState.v0 * glbbState.t + 0.5 * glbbState.a * glbbState.t * glbbState.t;
+        }
+        if (glbbState.history.length === 0 || glbbState.t - glbbState.history[glbbState.history.length - 1].t >= 0.1) {
+          glbbState.history.push({ t: glbbState.t, s: glbbState.s, v: glbbState.vt, a: glbbState.a });
+        }
+        syncGlbbUI();
+      }
+
+      // Render GLB Canvas
+      const glbCanvas = document.getElementById('glbCanvas');
+      const gCtx = glbCanvas.getContext('2d');
+      drawCartoonBackdrop(gCtx, glbCanvas.width, glbCanvas.height, glbState.s, 'train');
+      drawCartoonTrain(gCtx, 130, 145, glbState.running ? glbState.v : 0, glbState.s, glbState.t);
+
+      // Render GLBB Canvas
+      const glbbCanvas = document.getElementById('glbbCanvas');
+      const cCtx = glbbCanvas.getContext('2d');
+      drawCartoonBackdrop(cCtx, glbbCanvas.width, glbbCanvas.height, glbbState.s, 'car');
+      drawCartoonCar(cCtx, 175, 162, glbbState.running ? glbbState.vt : 0, glbbState.a, glbbState.s, glbbState.t);
+
+      requestAnimationFrame(animate);
+    }
+
+    /* ========================
+       5. 15 LATIHAN SOAL INTERAKTIF
+    ======================== */
+    const questions = [
+      { q: "1. Ciri utama dari Gerak Lurus Beraturan (GLB) adalah...", opts: ["Percepatan tetap dan tidak nol", "Kecepatan tetap dan percepatan nol", "Kecepatan selalu bertambah", "Lintasan melingkar"], ans: 1 },
+      { q: "2. Sebuah kereta api melaju dengan kecepatan tetap 72 km/jam. Dalam satuan SI, kecepatan kereta tersebut adalah...", opts: ["10 m/s", "15 m/s", "20 m/s", "25 m/s"], ans: 2 },
+      { q: "3. Kereta bergerak lurus beraturan dengan kecepatan 25 m/s selama 40 sekon. Jarak yang ditempuh kereta adalah...", opts: ["650 m", "800 m", "1.000 m", "1.200 m"], ans: 2 },
+      { q: "4. Bentuk grafik kecepatan terhadap waktu (v–t) pada GLB adalah...", opts: ["Garis lurus mendatar sejajar sumbu t", "Garis lurus miring ke atas", "Parabola terbuka ke atas", "Garis miring ke bawah"], ans: 0 },
+      { q: "5. Kemiringan (gradien) pada grafik posisi terhadap waktu (s–t) pada GLB menyatakan...", opts: ["Percepatan", "Kecepatan", "Perpindahan", "Gaya"], ans: 1 },
+      { q: "6. Sebuah mobil mula-mula diam kemudian dipercepat beraturan sebesar 3 m/s². Kecepatan mobil setelah 6 sekon adalah...", opts: ["9 m/s", "12 m/s", "18 m/s", "24 m/s"], ans: 2 },
+      { q: "7. Mobil bergerak dengan kecepatan awal 10 m/s dan percepatan 2 m/s². Jarak tempuh mobil setelah 5 sekon adalah...", opts: ["50 m", "65 m", "75 m", "100 m"], ans: 2 },
+      { q: "8. Pada GLBB diperlambat hingga berhenti, nilai kecepatan akhir (vₜ) benda sama dengan...", opts: ["v₀", "0 m/s", "a × t", "Tak hingga"], ans: 1 },
+      { q: "9. Sebuah mobil melaju 20 m/s lalu direm dengan perlambatan 4 m/s². Waktu yang dibutuhkan hingga mobil berhenti adalah...", opts: ["4 s", "5 s", "8 s", "10 s"], ans: 1 },
+      { q: "10. Jarak pengereman mobil pada soal nomor 9 hingga tepat berhenti adalah...", opts: ["40 m", "50 m", "80 m", "100 m"], ans: 1 },
+      { q: "11. Grafik posisi terhadap waktu (s–t) pada GLBB dipercepat berbentuk...", opts: ["Garis mendatar", "Garis lurus miring", "Kurva parabola", "Garis vertikal"], ans: 2 },
+      { q: "12. Luas daerah di bawah kurva grafik kecepatan terhadap waktu (v–t) menunjukkan besaran...", opts: ["Percepatan", "Jarak / perpindahan", "Waktu tempuh", "Massa benda"], ans: 1 },
+      { q: "13. Benda bergerak dengan kecepatan awal 4 m/s dan percepatan 2 m/s². Berapa kecepatannya saat menempuh jarak 12 m?", opts: ["6 m/s", "8 m/s", "10 m/s", "12 m/s"], ans: 1 },
+      { q: "14. Kereta A menempuh jarak 600 m dalam 30 s, sedangkan Kereta B menempuh 900 m dalam 45 s pada lintasan lurus beraturan. Perbandingan kelajuan A dan B adalah...", opts: ["1 : 1", "2 : 3", "3 : 2", "1 : 2"], ans: 0 },
+      { q: "15. Jika grafik percepatan terhadap waktu (a–t) berupa garis mendatar di bawah sumbu t (nilai negatif), maka benda mengalami...", opts: ["GLB", "GLBB dipercepat", "GLBB diperlambat", "Diam"], ans: 2 }
+    ];
+
+    let userAnswers = {};
+
+    function renderQuiz() {
+      userAnswers = {};
+      document.getElementById('quizProgress').textContent = 'Terjawab: 0 / 15';
+      document.getElementById('quizScoreText').textContent = 'Jawab semua pertanyaan di atas untuk melihat nilai akhir Anda.';
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      questions.forEach((item, qIdx) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-item';
+        div.innerHTML = `<div class="quiz-q">${item.q}</div>`;
+        const optWrap = document.createElement('div');
+        optWrap.className = 'quiz-options';
+
+        item.opts.forEach((optText, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-opt';
+          btn.textContent = `${String.fromCharCode(65 + oIdx)}. ${optText}`;
+          btn.onclick = () => selectAnswer(qIdx, oIdx, optWrap, fb);
+          optWrap.appendChild(btn);
+        });
+
+        const fb = document.createElement('div');
+        fb.className = 'quiz-feedback';
+        div.appendChild(optWrap);
+        div.appendChild(fb);
+        container.appendChild(div);
+      });
+    }
+
+    function selectAnswer(qIdx, chosenIdx, optWrap, fbEl) {
+      if (userAnswers[qIdx] !== undefined) return;
+      userAnswers[qIdx] = chosenIdx;
+      const correctIdx = questions[qIdx].ans;
+      const buttons = optWrap.querySelectorAll('.quiz-opt');
+
+      buttons.forEach((b, i) => {
+        if (i === correctIdx) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+
+      if (chosenIdx === correctIdx) {
+        fbEl.style.color = '#15803d';
+        fbEl.textContent = '✅ Jawaban benar!';
+      } else {
+        fbEl.style.color = '#b91c1c';
+        fbEl.textContent = `❌ Kurang tepat. Jawaban benar: ${String.fromCharCode(65 + correctIdx)}. ${questions[qIdx].opts[correctIdx]}`;
+      }
+
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById('quizProgress').textContent = `Terjawab: ${answeredCount} / 15`;
+
+      if (answeredCount === questions.length) {
+        let correctCount = 0;
+        questions.forEach((q, idx) => {
+          if (userAnswers[idx] === q.ans) correctCount++;
+        });
+        const score = Math.round((correctCount / questions.length) * 100);
+        document.getElementById('quizScoreText').textContent =
+          `Skor Akhir: ${score} / 100 (${correctCount} benar dari 15 soal)`;
+      }
+    }
+
+    // Initialize
+    updateGlbSetting();
+    updateGlbbSetting();
+    renderQuiz();
+    requestAnimationFrame(animate);
+  </script>
 </body>
 </html>
