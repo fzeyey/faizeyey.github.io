@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLB Kereta Api - Kontrol Jumlah Gerbong</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .glb-card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .glb-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+    }
+
+    .glb-header p {
+      margin: 0 0 16px;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .glb-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: #f1f5f9;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    .stat-box strong {
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .glb-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .control-group {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .control-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-row input[type="range"] {
+      flex: 1;
+      min-width: 80px;
+    }
+
+    button {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+
+    .sim-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .glb-track-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 20px 12px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 75%);
+    }
+
+    .glb-train-unit {
+      display: inline-flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .locomotive,
+    .wagon-car {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    .locomotive {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .wagons-container {
+      display: inline-flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wagon-car {
+      background: #0f766e;
+      color: #ffffff;
+    }
+
+    .glb-rail {
+      margin-top: 8px;
+      height: 5px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #475569 0px,
+        #475569 14px,
+        #94a3b8 14px,
+        #94a3b8 20px
+      );
+      border-radius: 999px;
+    }
+
+    @media (max-width: 768px) {
+      .glb-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .glb-controls-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .glb-card {
+        padding: 14px;
+      }
+
+      .locomotive,
+      .wagon-car {
+        height: 36px;
+        padding: 0 8px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="glb-card">
+    <div class="glb-header">
+      <h2>Simulasi Gerak Lurus Beraturan (GLB) • Kereta Api</h2>
+      <p>Rumus SI: s = v &times; t &nbsp;|&nbsp; a = 0 m/s&sup2; (Kecepatan Konstan)</p>
+    </div>
+
+    <div class="glb-stats">
+      <div class="stat-box">
+        <span>Kecepatan (v)</span>
+        <strong id="statV">20.00 m/s</strong>
+      </div>
+      <div class="stat-box">
+        <span>Jarak (s)</span>
+        <strong id="statS">0.00 m</strong>
+      </div>
+      <div class="stat-box">
+        <span>Waktu (t)</span>
+        <strong id="statT">0.00 s</strong>
+      </div>
+      <div class="stat-box">
+        <span>Rangkaian</span>
+        <strong id="statRangkaian">1 Lokomotif + 2 Gerbong</strong>
+      </div>
+    </div>
+
+    <div class="glb-controls-grid">
+      <div class="control-group">
+        <label for="kecepatanInput">
+          Kecepatan Kereta: <span id="kecepatanLabel">20</span> m/s
+        </label>
+        <div class="control-row">
+          <input type="range" id="kecepatanInput" min="5" max="40" step="1" value="20" />
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="jumlahGerbongInput">
+          Jumlah Gerbong: <span id="jumlahGerbongLabel">2</span>
+        </label>
+        <div class="control-row">
+          <button type="button" id="kurangGerbongBtn">- Gerbong</button>
+          <input type="range" id="jumlahGerbongInput" min="0" max="6" step="1" value="2" />
+          <button type="button" id="tambahGerbongBtn">+ Gerbong</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim-actions">
+      <button type="button" class="btn-primary" id="playBtn">&#9654; PLAY</button>
+      <button type="button" id="pauseBtn">&#9208; PAUSE</button>
+      <button type="button" id="resetBtn">&#8634; RESET</button>
+    </div>
+
+    <div class="glb-track-wrapper" id="glbTrackWrapper">
+      <div class="glb-train-unit" id="glbTrainUnit">
+        <div class="locomotive" id="glbLocomotive">🚄 Lokomotif</div>
+        <div class="wagons-container" id="glbWagonsContainer"></div>
+      </div>
+      <div class="glb-rail"></div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const kecepatanInput = document.getElementById("kecepatanInput");
+      const kecepatanLabel = document.getElementById("kecepatanLabel");
+      const gerbongInput = document.getElementById("jumlahGerbongInput");
+      const gerbongLabel = document.getElementById("jumlahGerbongLabel");
+      const kurangBtn = document.getElementById("kurangGerbongBtn");
+      const tambahBtn = document.getElementById("tambahGerbongBtn");
+      const wagonsContainer = document.getElementById("glbWagonsContainer");
+
+      const statV = document.getElementById("statV");
+      const statS = document.getElementById("statS");
+      const statT = document.getElementById("statT");
+      const statRangkaian = document.getElementById("statRangkaian");
+
+      const trackWrapper = document.getElementById("glbTrackWrapper");
+      const trainUnit = document.getElementById("glbTrainUnit");
+
+      const playBtn = document.getElementById("playBtn");
+      const pauseBtn = document.getElementById("pauseBtn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      const MIN_GERBONG = 0;
+      const MAX_GERBONG = 6;
+
+      let v = Number(kecepatanInput.value);
+      let t = 0;
+      let s = 0;
+      let posX = 0;
+      let isRunning = false;
+      let lastTimestamp = null;
+      let animId = null;
+
+      function renderGerbong(jumlah) {
+        const clamped = Math.max(MIN_GERBONG, Math.min(MAX_GERBONG, Number(jumlah) || 0));
+        gerbongInput.value = String(clamped);
+        gerbongLabel.textContent = String(clamped);
+        statRangkaian.textContent = `1 Lokomotif + ${clamped} Gerbong`;
+
+        wagonsContainer.innerHTML = "";
+        for (let i = 1; i <= clamped; i++) {
+          const wagon = document.createElement("div");
+          wagon.className = "wagon-car";
+          wagon.textContent = `🚃 G${i}`;
+          wagonsContainer.appendChild(wagon);
+        }
+
+        kurangBtn.disabled = clamped <= MIN_GERBONG;
+        tambahBtn.disabled = clamped >= MAX_GERBONG;
+      }
+
+      function updateDisplay() {
+        statV.textContent = `${v.toFixed(2)} m/s`;
+        statS.textContent = `${s.toFixed(2)} m`;
+        statT.textContent = `${t.toFixed(2)} s`;
+        trainUnit.style.transform = `translateX(${posX}px)`;
+      }
+
+      function step(timestamp) {
+        if (!isRunning) return;
+        if (lastTimestamp !== null) {
+          const dt = (timestamp - lastTimestamp) / 1000;
+          t += dt;
+          s = v * t;
+
+          const trackWidth = trackWrapper.clientWidth;
+          const trainWidth = trainUnit.offsetWidth;
+          posX += v * 4 * dt;
+          if (posX > trackWidth) {
+            posX = -trainWidth;
+          }
+          updateDisplay();
+        }
+        lastTimestamp = timestamp;
+        animId = requestAnimationFrame(step);
+      }
+
+      kecepatanInput.addEventListener("input", (e) => {
+        v = Number(e.target.value);
+        kecepatanLabel.textContent = String(v);
+        updateDisplay();
+      });
+
+      gerbongInput.addEventListener("input", (e) => renderGerbong(e.target.value));
+      kurangBtn.addEventListener("click", () => renderGerbong(Number(gerbongInput.value) - 1));
+      tambahBtn.addEventListener("click", () => renderGerbong(Number(gerbongInput.value) + 1));
+
+      playBtn.addEventListener("click", () => {
+        if (isRunning) return;
+        isRunning = true;
+        lastTimestamp = null;
+        animId = requestAnimationFrame(step);
+      });
+
+      pauseBtn.addEventListener("click", () => {
+        isRunning = false;
+        if (animId) cancelAnimationFrame(animId);
+      });
+
+      resetBtn.addEventListener("click", () => {
+        isRunning = false;
+        if (animId) cancelAnimationFrame(animId);
+        t = 0;
+        s = 0;
+        posX = 0;
+        lastTimestamp = null;
+        updateDisplay();
+      });
+
+      renderGerbong(gerbongInput.value);
+      updateDisplay();
+    })();
+  </script>
+</body>
+</html>
