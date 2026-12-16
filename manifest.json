@@ -1,0 +1,17 @@
+{
+  "name": "Simulasi Gerak Lurus (GLB & GLBB)",
+  "short_name": "Simulasi Fisika",
+  "description": "Aplikasi interaktif simulasi animasi gerak lurus beraturan dan berubah beraturan.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f8fc",
+  "theme_color": "#74b9ff",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='%2374b9ff'/><rect x='96' y='240' width='320' height='96' rx='36' fill='%23ffffff'/><rect x='156' y='175' width='180' height='85' rx='30' fill='%23dcd6f7'/><circle cx='168' cy='340' r='42' fill='%232d3436'/><circle cx='344' cy='340' r='42' fill='%232d3436'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
