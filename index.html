@@ -1,609 +1,306 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#74b9ff">
-    <title>Simulasi Gerak Lurus (GLB & GLBB)</title>
-    <link rel="manifest" href="manifest.json">
-    <style>
-        :root {
-            --bg-main: #f3f8fc;
-            --card-bg: #ffffff;
-            --primary: #74b9ff;
-            --primary-dark: #4a90e2;
-            --accent-pink: #ffb8d1;
-            --accent-mint: #a8e6cf;
-            --accent-yellow: #ffeaa7;
-            --accent-lavender: #dcd6f7;
-            --text-dark: #2d3436;
-            --text-muted: #636e72;
-            --border-soft: #e1ecf4;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-dark);
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 900px;
-            background: var(--card-bg);
-            border-radius: 24px;
-            padding: 24px;
-            box-shadow: 0 10px 30px rgba(116, 185, 255, 0.15);
-            border: 2px solid var(--border-soft);
-        }
-
-        #installBanner {
-            display: none;
-            background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 100%);
-            border: 1.5px solid #bae6fd;
-            border-radius: 16px;
-            padding: 12px 16px;
-            margin-bottom: 18px;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        #installBanner p {
-            font-size: 0.88rem;
-            color: #1e3a8a;
-            font-weight: 600;
-        }
-
-        #btnInstallApp {
-            background: var(--primary-dark);
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            cursor: pointer;
-            white-space: nowrap;
-            box-shadow: 0 4px 10px rgba(74, 144, 226, 0.3);
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .badge {
-            display: inline-block;
-            background: var(--accent-lavender);
-            color: #483d8b;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        h1 {
-            font-size: 1.55rem;
-            color: var(--text-dark);
-            margin-bottom: 6px;
-        }
-
-        p.subtitle {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-        }
-
-        .stage-wrapper {
-            position: relative;
-            width: 100%;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 2px solid var(--border-soft);
-            background: linear-gradient(180deg, #dff1ff 0%, #f5fbff 68%, #d4efdf 68%, #b8e994 100%);
-            margin-bottom: 18px;
-        }
-
-        canvas {
-            display: block;
-            width: 100%;
-            height: 270px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-
-        .stat-box {
-            background: #f9fcff;
-            border: 1.5px solid var(--border-soft);
-            border-radius: 16px;
-            padding: 10px;
-            text-align: center;
-        }
-
-        .stat-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-            font-weight: 600;
-        }
-
-        .stat-val {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--primary-dark);
-        }
-
-        .controls-panel {
-            background: #f8fbfe;
-            border-radius: 18px;
-            padding: 18px;
-            border: 1.5px solid var(--border-soft);
-        }
-
-        .mode-switch {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 16px;
-            justify-content: center;
-        }
-
-        .mode-btn {
-            flex: 1;
-            max-width: 240px;
-            padding: 10px 14px;
-            border: 2px solid var(--primary);
-            background: white;
-            color: var(--primary-dark);
-            border-radius: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .mode-btn.active {
-            background: var(--primary);
-            color: white;
-            box-shadow: 0 4px 12px rgba(116, 185, 255, 0.35);
-        }
-
-        .sliders-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin-bottom: 18px;
-        }
-
-        .slider-group {
-            background: white;
-            padding: 12px 14px;
-            border-radius: 14px;
-            border: 1px solid var(--border-soft);
-        }
-
-        .slider-header {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.88rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        input[type="range"] {
-            width: 100%;
-            accent-color: var(--primary-dark);
-            cursor: pointer;
-        }
-
-        .action-buttons {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 11px 22px;
-            border: none;
-            border-radius: 14px;
-            font-size: 0.92rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.15s ease;
-        }
-
-        .btn:active {
-            transform: scale(0.97);
-        }
-
-        .btn-start {
-            background: #55efc4;
-            color: #1e6b52;
-        }
-
-        .btn-pause {
-            background: var(--accent-yellow);
-            color: #7f6000;
-        }
-
-        .btn-reset {
-            background: var(--accent-pink);
-            color: #7a2845;
-        }
-
-        .formula-note {
-            margin-top: 14px;
-            text-align: center;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            background: white;
-            padding: 10px 12px;
-            border-radius: 12px;
-            border: 1px dashed #b2d8f7;
-        }
-
-        @media (max-width: 640px) {
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .sliders-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#8ec5fc" />
+  <title>MOTION LAB – Virtual Laboratory of Straight Motion</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-<div class="container">
-    <div id="installBanner">
-        <p>📲 Pasang simulasi ini sebagai aplikasi di perangkatmu (bisa offline)!</p>
-        <button id="btnInstallApp">⬇ Install Aplikasi</button>
+  <header class="topbar">
+    <div class="brand-wrap" data-nav="home" role="button" tabindex="0" aria-label="Kembali ke Beranda MOTION LAB">
+      <img src="assets/images/logo-motion-lab.svg" alt="Logo MOTION LAB" class="brand-logo" />
+      <div class="brand-text">
+        <span class="brand-name">MOTION LAB</span>
+        <span class="brand-sub">Virtual Laboratory of Straight Motion</span>
+      </div>
     </div>
 
-    <header>
-        <span class="badge">Aplikasi Simulasi Fisika</span>
-        <h1>Animasi Gerak Lurus (GLB & GLBB)</h1>
-        <p class="subtitle">Atur kecepatan awal dan percepatan, lalu amati perubahan jarak serta gerak mobil secara langsung.</p>
-    </header>
+    <nav class="main-nav" aria-label="Navigasi Utama">
+      <button class="nav-btn active" data-nav="home">Beranda</button>
+      <button class="nav-btn" data-nav="glb">GLB</button>
+      <button class="nav-btn" data-nav="glbb">GLBB</button>
+      <button class="nav-btn" data-nav="materi">MATERI</button>
+      <button class="nav-btn" data-nav="grafik">GRAFIK</button>
+      <button class="nav-btn" data-nav="latihan">LATIHAN</button>
+    </nav>
+  </header>
 
-    <div class="stage-wrapper">
-        <canvas id="simCanvas" width="840" height="270"></canvas>
+  <section class="voice-bar" aria-label="Kontrol Narator Suara">
+    <div class="voice-status">
+      <span class="voice-dot" id="voiceDot"></span>
+      <span id="voiceStatusText">Narator Suara Siap (Bahasa Indonesia)</span>
     </div>
-
-    <div class="stats-grid">
-        <div class="stat-box">
-            <div class="stat-label">Waktu (t)</div>
-            <div class="stat-val" id="valTime">0.0 s</div>
-        </div>
-        <div class="stat-box">
-            <div class="stat-label">Jarak Tempuh (s)</div>
-            <div class="stat-val" id="valDist">0.0 m</div>
-        </div>
-        <div class="stat-box">
-            <div class="stat-label">Kecepatan (v)</div>
-            <div class="stat-val" id="valVel">5.0 m/s</div>
-        </div>
-        <div class="stat-box">
-            <div class="stat-label">Percepatan (a)</div>
-            <div class="stat-val" id="valAcc">0.0 m/s²</div>
-        </div>
+    <div class="voice-controls">
+      <button id="btnPlayVoice" class="pill-btn pill-play" type="button">▶ PLAY VOICE</button>
+      <button id="btnPauseVoice" class="pill-btn pill-pause" type="button">⏸ PAUSE VOICE</button>
+      <button id="btnStopVoice" class="pill-btn pill-stop" type="button">⏹ STOP VOICE</button>
+      <button id="btnMuteVoice" class="pill-btn pill-mute" type="button">🔇 MUTE</button>
     </div>
+  </section>
 
-    <div class="controls-panel">
-        <div class="mode-switch">
-            <button class="mode-btn active" id="btnGLB" onclick="setMode('GLB')">Mode GLB (a = 0)</button>
-            <button class="mode-btn" id="btnGLBB" onclick="setMode('GLBB')">Mode GLBB (a ≠ 0)</button>
+  <main class="app-stage">
+    <!-- HALAMAN UTAMA -->
+    <section id="page-home" class="page active" aria-labelledby="homeTitle">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <span class="tag-pill">Laboratorium Virtual Fisika SMA</span>
+          <h1 id="homeTitle">MOTION LAB – Virtual Laboratory of Straight Motion</h1>
+          <p class="hero-desc">
+            Jelajahi gerak lurus beraturan dan berubah beraturan melalui animasi 2D yang hidup,
+            eksperimen langsung, grafik real-time, narator suara, materi ringkas, serta latihan soal interaktif.
+          </p>
+          <div class="hero-actions">
+            <button id="btnStartLearning" class="btn-primary-soft" type="button">MULAI BELAJAR</button>
+            <button class="btn-secondary-soft" data-nav="glb" type="button">Eksperimen GLB</button>
+            <button class="btn-secondary-soft" data-nav="glbb" type="button">Eksperimen GLBB</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/images/hero-scene.svg" alt="Ilustrasi kereta api GLB dan mobil GLBB pada lanskap pastel" class="hero-svg" />
+        </div>
+      </div>
+
+      <div class="quick-links-strip">
+        <button class="strip-link" data-nav="glb" type="button">
+          <strong>GLB (Kereta Api)</strong>
+          <span>Kecepatan tetap, a = 0</span>
+        </button>
+        <button class="strip-link" data-nav="glbb" type="button">
+          <strong>GLBB (Mobil)</strong>
+          <span>Dipercepat &amp; diperlambat</span>
+        </button>
+        <button class="strip-link" data-nav="materi" type="button">
+          <strong>MATERI</strong>
+          <span>Konsep, rumus &amp; contoh</span>
+        </button>
+        <button class="strip-link" data-nav="grafik" type="button">
+          <strong>GRAFIK</strong>
+          <span>Kurva s-t, v-t &amp; a-t</span>
+        </button>
+        <button class="strip-link" data-nav="latihan" type="button">
+          <strong>LATIHAN</strong>
+          <span>15 soal pilihan ganda</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- HALAMAN LABORATORIUM GLB -->
+    <section id="page-glb" class="page" aria-labelledby="glbTitle">
+      <div class="section-head">
+        <div>
+          <span class="tag-pill tag-mint">Laboratorium GLB • Kereta Api</span>
+          <h2 id="glbTitle">Simulasi Gerak Lurus Beraturan (GLB)</h2>
+        </div>
+        <p class="formula-chip">Rumus SI: <span class="math-txt">s = v × t</span> &nbsp;|&nbsp; <span class="math-txt">v = s / t</span> &nbsp;|&nbsp; <span class="math-txt">t = s / v</span> &nbsp;|&nbsp; <span class="math-txt">a = 0 m/s²</span></p>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="glbCanvas" width="900" height="300"></canvas>
+      </div>
+
+      <div class="telemetry-strip">
+        <div class="telem-item"><span>Kecepatan (v)</span><strong id="glbVelDisplay">0.00 m/s (0 km/jam)</strong></div>
+        <div class="telem-item"><span>Jarak (s)</span><strong id="glbDistDisplay">0.00 m</strong></div>
+        <div class="telem-item"><span>Waktu (t)</span><strong id="glbTimeDisplay">0.00 s</strong></div>
+        <div class="telem-item"><span>Percepatan (a)</span><strong id="glbAccDisplay">0.00 m/s²</strong></div>
+      </div>
+
+      <div class="control-bar">
+        <div class="slider-box">
+          <div class="slider-top">
+            <label for="glbSpeedSlider">Kecepatan Kereta (0 – 120 km/jam)</label>
+            <span id="glbSpeedLabel">72 km/jam (20.00 m/s)</span>
+          </div>
+          <input id="glbSpeedSlider" type="range" min="0" max="120" step="1" value="72" />
         </div>
 
-        <div class="sliders-grid">
-            <div class="slider-group">
-                <div class="slider-header">
-                    <span>Kecepatan Awal (v₀)</span>
-                    <span id="lblV0">5 m/s</span>
-                </div>
-                <input type="range" id="sliderV0" min="0" max="20" step="1" value="5" oninput="updateParams()">
+        <div class="sim-buttons">
+          <button id="glbPlayBtn" class="sim-btn btn-play" type="button">PLAY</button>
+          <button id="glbPauseBtn" class="sim-btn btn-pause" type="button">PAUSE</button>
+          <button id="glbResumeBtn" class="sim-btn btn-resume" type="button">RESUME</button>
+          <button id="glbResetBtn" class="sim-btn btn-reset" type="button">RESET</button>
+        </div>
+      </div>
+
+      <div class="mini-charts-row">
+        <div class="mini-chart-panel">
+          <div class="mini-chart-title">Grafik Posisi – Waktu (s-t)</div>
+          <canvas id="glbChartST" width="280" height="150"></canvas>
+        </div>
+        <div class="mini-chart-panel">
+          <div class="mini-chart-title">Grafik Kecepatan – Waktu (v-t)</div>
+          <canvas id="glbChartVT" width="280" height="150"></canvas>
+        </div>
+        <div class="mini-chart-panel">
+          <div class="mini-chart-title">Grafik Percepatan – Waktu (a-t)</div>
+          <canvas id="glbChartAT" width="280" height="150"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN LABORATORIUM GLBB -->
+    <section id="page-glbb" class="page" aria-labelledby="glbbTitle">
+      <div class="section-head">
+        <div>
+          <span class="tag-pill tag-peach">Laboratorium GLBB • Mobil</span>
+          <h2 id="glbbTitle">Simulasi Gerak Lurus Berubah Beraturan (GLBB)</h2>
+        </div>
+        <p class="formula-chip">Rumus: <span class="math-txt">vₜ = v₀ + at</span> &nbsp;|&nbsp; <span class="math-txt">s = v₀t + ½at²</span> &nbsp;|&nbsp; <span class="math-txt">vₜ² = v₀² + 2as</span></p>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="glbbCanvas" width="900" height="300"></canvas>
+      </div>
+
+      <div class="telemetry-strip">
+        <div class="telem-item"><span>Kecepatan Awal (v₀)</span><strong id="glbbV0Display">10.00 m/s</strong></div>
+        <div class="telem-item"><span>Kecepatan Akhir (vₜ)</span><strong id="glbbVtDisplay">10.00 m/s</strong></div>
+        <div class="telem-item"><span>Percepatan (a)</span><strong id="glbbAccDisplay">2.00 m/s²</strong></div>
+        <div class="telem-item"><span>Jarak Tempuh (s)</span><strong id="glbbDistDisplay">0.00 m</strong></div>
+        <div class="telem-item"><span>Waktu (t)</span><strong id="glbbTimeDisplay">0.00 s</strong></div>
+      </div>
+
+      <div class="control-bar">
+        <div class="mode-toggle-row">
+          <button id="modeAccelBtn" class="mode-pill active" type="button">GLBB Dipercepat</button>
+          <button id="modeDecelBtn" class="mode-pill" type="button">GLBB Diperlambat</button>
+        </div>
+
+        <div class="sliders-two-col">
+          <div class="slider-box">
+            <div class="slider-top">
+              <label for="glbbV0Slider">Kecepatan Awal (v₀)</label>
+              <span id="glbbV0Label">10.0 m/s</span>
             </div>
+            <input id="glbbV0Slider" type="range" min="0" max="35" step="0.5" value="10" />
+          </div>
 
-            <div class="slider-group" id="accGroup" style="opacity: 0.5; pointer-events: none;">
-                <div class="slider-header">
-                    <span>Percepatan (a)</span>
-                    <span id="lblA">0 m/s²</span>
-                </div>
-                <input type="range" id="sliderA" min="-3" max="5" step="0.5" value="0" oninput="updateParams()">
+          <div class="slider-box">
+            <div class="slider-top">
+              <label id="glbbAccLabelTitle" for="glbbAccSlider">Percepatan (a)</label>
+              <span id="glbbAccLabel">+2.0 m/s²</span>
             </div>
+            <input id="glbbAccSlider" type="range" min="0.5" max="8" step="0.5" value="2" />
+          </div>
         </div>
 
-        <div class="action-buttons">
-            <button class="btn btn-start" onclick="startSim()">▶ Mulai</button>
-            <button class="btn btn-pause" onclick="pauseSim()">⏸ Jeda</button>
-            <button class="btn btn-reset" onclick="resetSim()">↺ Reset</button>
+        <div class="sim-buttons">
+          <button id="glbbPlayBtn" class="sim-btn btn-play" type="button">PLAY</button>
+          <button id="glbbPauseBtn" class="sim-btn btn-pause" type="button">PAUSE</button>
+          <button id="glbbResumeBtn" class="sim-btn btn-resume" type="button">RESUME</button>
+          <button id="glbbResetBtn" class="sim-btn btn-reset" type="button">RESET</button>
+        </div>
+      </div>
+
+      <div class="mini-charts-row">
+        <div class="mini-chart-panel">
+          <div class="mini-chart-title">Grafik Posisi – Waktu (s-t)</div>
+          <canvas id="glbbChartST" width="280" height="150"></canvas>
+        </div>
+        <div class="mini-chart-panel">
+          <div class="mini-chart-title">Grafik Kecepatan – Waktu (v-t)</div>
+          <canvas id="glbbChartVT" width="280" height="150"></canvas>
+        </div>
+        <div class="mini-chart-panel">
+          <div class="mini-chart-title">Grafik Percepatan – Waktu (a-t)</div>
+          <canvas id="glbbChartAT" width="280" height="150"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN MATERI DAN RUMUS -->
+    <section id="page-materi" class="page" aria-labelledby="materiTitle">
+      <div class="section-head">
+        <div>
+          <span class="tag-pill tag-lavender">Panduan Konsep &amp; Rumus</span>
+          <h2 id="materiTitle">Materi Pembelajaran GLB &amp; GLBB</h2>
+        </div>
+      </div>
+      <div id="materiContent" class="prose-flow"></div>
+    </section>
+
+    <!-- HALAMAN GRAFIK INTERAKTIF -->
+    <section id="page-grafik" class="page" aria-labelledby="grafikTitle">
+      <div class="section-head">
+        <div>
+          <span class="tag-pill tag-sky">Analisis Grafik Kinematika</span>
+          <h2 id="grafikTitle">Grafik Interaktif s-t, v-t, dan a-t</h2>
+        </div>
+      </div>
+
+      <div class="control-bar">
+        <div class="grafik-top-controls">
+          <div class="mode-toggle-row">
+            <button id="grafikSourceGLB" class="mode-pill active" type="button">Sumber: Simulasi GLB</button>
+            <button id="grafikSourceGLBB" class="mode-pill" type="button">Sumber: Simulasi GLBB</button>
+          </div>
+          <div class="sim-buttons">
+            <button id="grafikPlayBtn" class="sim-btn btn-play" type="button">PLAY</button>
+            <button id="grafikPauseBtn" class="sim-btn btn-pause" type="button">PAUSE</button>
+            <button id="grafikResumeBtn" class="sim-btn btn-resume" type="button">RESUME</button>
+            <button id="grafikResetBtn" class="sim-btn btn-reset" type="button">RESET</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grafik-stack">
+        <div class="grafik-block">
+          <div class="grafik-header">
+            <h3>Grafik Posisi terhadap Waktu (s – t)</h3>
+            <span class="grafik-live-val" id="liveSTVal">s = 0.00 m | t = 0.00 s</span>
+          </div>
+          <canvas id="mainChartST" width="840" height="210"></canvas>
+          <p class="grafik-caption" id="descST">Menunjukkan perubahan posisi/jarak (m) terhadap waktu (s).</p>
         </div>
 
-        <div class="formula-note" id="formulaBox">
-            <strong>Rumus GLB:</strong> s = v × t &nbsp;|&nbsp; Kecepatan tetap konstan sepanjang lintasan.
+        <div class="grafik-block">
+          <div class="grafik-header">
+            <h3>Grafik Kecepatan terhadap Waktu (v – t)</h3>
+            <span class="grafik-live-val" id="liveVTVal">v = 0.00 m/s | t = 0.00 s</span>
+          </div>
+          <canvas id="mainChartVT" width="840" height="210"></canvas>
+          <p class="grafik-caption" id="descVT">Menunjukkan perubahan kecepatan (m/s) terhadap waktu (s).</p>
         </div>
-    </div>
-</div>
 
-<script>
-    let deferredPrompt;
-    const installBanner = document.getElementById('installBanner');
-    const btnInstallApp = document.getElementById('btnInstallApp');
+        <div class="grafik-block">
+          <div class="grafik-header">
+            <h3>Grafik Percepatan terhadap Waktu (a – t)</h3>
+            <span class="grafik-live-val" id="liveATVal">a = 0.00 m/s² | t = 0.00 s</span>
+          </div>
+          <canvas id="mainChartAT" width="840" height="210"></canvas>
+          <p class="grafik-caption" id="descAT">Menunjukkan nilai percepatan konstan (m/s²) terhadap waktu (s).</p>
+        </div>
+      </div>
+    </section>
 
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        installBanner.style.display = 'flex';
-    });
+    <!-- HALAMAN LATIHAN SOAL -->
+    <section id="page-latihan" class="page" aria-labelledby="latihanTitle">
+      <div class="section-head">
+        <div>
+          <span class="tag-pill tag-butter">Evaluasi Mandiri • 15 Soal</span>
+          <h2 id="latihanTitle">Latihan Soal GLB &amp; GLBB</h2>
+        </div>
+        <div class="score-badge" id="quizProgressBadge">Terjawab: 0 / 15</div>
+      </div>
 
-    btnInstallApp.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') {
-            installBanner.style.display = 'none';
-        }
-        deferredPrompt = null;
-    });
+      <div id="quizContainer" class="quiz-flow"></div>
 
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js').catch(() => {});
-        });
-    }
+      <div id="quizSummaryBox" class="quiz-summary" style="display: none;">
+        <h3>Hasil Latihan Soal</h3>
+        <p id="quizScoreText" class="score-big"></p>
+        <p id="quizFeedbackText" class="score-sub"></p>
+        <button id="btnRetryQuiz" class="btn-primary-soft" type="button">ULANGI LATIHAN</button>
+      </div>
+    </section>
+  </main>
 
-    const canvas = document.getElementById('simCanvas');
-    const ctx = canvas.getContext('2d');
+  <footer class="footer-note">
+    <span>MOTION LAB – Virtual Laboratory of Straight Motion • Media Pembelajaran Fisika SMA</span>
+  </footer>
 
-    let mode = 'GLB';
-    let v0 = 5;
-    let a = 0;
-    let t = 0;
-    let s = 0;
-    let v = 5;
-    let running = false;
-    let lastTimestamp = null;
-    let clouds = [
-        { x: 100, y: 42, r: 22 },
-        { x: 360, y: 32, r: 28 },
-        { x: 650, y: 48, r: 24 }
-    ];
-
-    const pixelsPerMeter = 12;
-    const trackLengthMeters = 60;
-
-    function setMode(newMode) {
-        mode = newMode;
-        document.getElementById('btnGLB').classList.toggle('active', mode === 'GLB');
-        document.getElementById('btnGLBB').classList.toggle('active', mode === 'GLBB');
-
-        const accGroup = document.getElementById('accGroup');
-        const sliderA = document.getElementById('sliderA');
-        const formulaBox = document.getElementById('formulaBox');
-
-        if (mode === 'GLB') {
-            accGroup.style.opacity = '0.5';
-            accGroup.style.pointerEvents = 'none';
-            sliderA.value = 0;
-            formulaBox.innerHTML = '<strong>Rumus GLB:</strong> s = v × t &nbsp;|&nbsp; Kecepatan tetap konstan sepanjang lintasan.';
-        } else {
-            accGroup.style.opacity = '1';
-            accGroup.style.pointerEvents = 'auto';
-            if (parseFloat(sliderA.value) === 0) sliderA.value = 2;
-            formulaBox.innerHTML = '<strong>Rumus GLBB:</strong> s = v₀·t + ½·a·t² &nbsp;dan&nbsp; v = v₀ + a·t';
-        }
-        resetSim();
-    }
-
-    function updateParams() {
-        v0 = parseFloat(document.getElementById('sliderV0').value);
-        a = mode === 'GLB' ? 0 : parseFloat(document.getElementById('sliderA').value);
-
-        document.getElementById('lblV0').textContent = `${v0} m/s`;
-        document.getElementById('lblA').textContent = `${a} m/s²`;
-
-        if (!running && t === 0) {
-            v = v0;
-            updateStatsUI();
-            draw();
-        }
-    }
-
-    function updateStatsUI() {
-        document.getElementById('valTime').textContent = `${t.toFixed(1)} s`;
-        document.getElementById('valDist').textContent = `${s.toFixed(1)} m`;
-        document.getElementById('valVel').textContent = `${v.toFixed(1)} m/s`;
-        document.getElementById('valAcc').textContent = `${a.toFixed(1)} m/s²`;
-    }
-
-    function startSim() {
-        if (!running) {
-            running = true;
-            lastTimestamp = performance.now();
-            requestAnimationFrame(loop);
-        }
-    }
-
-    function pauseSim() {
-        running = false;
-    }
-
-    function resetSim() {
-        running = false;
-        t = 0;
-        s = 0;
-        v0 = parseFloat(document.getElementById('sliderV0').value);
-        a = mode === 'GLB' ? 0 : parseFloat(document.getElementById('sliderA').value);
-        v = v0;
-        document.getElementById('lblV0').textContent = `${v0} m/s`;
-        document.getElementById('lblA').textContent = `${a} m/s²`;
-        updateStatsUI();
-        draw();
-    }
-
-    function loop(timestamp) {
-        if (!running) return;
-        const dt = (timestamp - lastTimestamp) / 1000;
-        lastTimestamp = timestamp;
-
-        t += dt;
-        v = v0 + a * t;
-
-        if (v < 0) {
-            v = 0;
-            running = false;
-        } else {
-            s = v0 * t + 0.5 * a * t * t;
-        }
-
-        if (s >= trackLengthMeters) {
-            s = trackLengthMeters;
-            running = false;
-        }
-
-        clouds.forEach(c => {
-            c.x -= 12 * dt;
-            if (c.x < -60) c.x = canvas.width + 60;
-        });
-
-        updateStatsUI();
-        draw();
-
-        if (running) {
-            requestAnimationFrame(loop);
-        }
-    }
-
-    function drawCloud(x, y, r) {
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.arc(x + r * 0.8, y - r * 0.2, r * 0.8, 0, Math.PI * 2);
-        ctx.arc(x + r * 1.5, y, r * 0.7, 0, Math.PI * 2);
-        ctx.fill();
-    }
-
-    function drawCar(x, y, wheelAngle) {
-        ctx.save();
-        ctx.translate(x, y);
-
-        ctx.fillStyle = 'rgba(0,0,0,0.12)';
-        ctx.beginPath();
-        ctx.ellipse(35, 34, 38, 6, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#74b9ff';
-        ctx.beginPath();
-        ctx.roundRect(0, 10, 72, 20, 8);
-        ctx.fill();
-
-        ctx.fillStyle = '#a29bfe';
-        ctx.beginPath();
-        ctx.roundRect(14, -4, 40, 18, 8);
-        ctx.fill();
-
-        ctx.fillStyle = '#eaf6ff';
-        ctx.beginPath();
-        ctx.roundRect(19, 0, 30, 11, 4);
-        ctx.fill();
-
-        [16, 56].forEach(wx => {
-            ctx.save();
-            ctx.translate(wx, 30);
-            ctx.rotate(wheelAngle);
-            ctx.fillStyle = '#2d3436';
-            ctx.beginPath();
-            ctx.arc(0, 0, 9, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#dfe6e9';
-            ctx.beginPath();
-            ctx.arc(0, 0, 4, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.strokeStyle = '#636e72';
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.moveTo(-4, 0);
-            ctx.lineTo(4, 0);
-            ctx.stroke();
-            ctx.restore();
-        });
-
-        if (v > 0) {
-            const arrowLen = Math.min(20 + v * 3.5, 110);
-            ctx.strokeStyle = '#ff7675';
-            ctx.fillStyle = '#ff7675';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.moveTo(36, -16);
-            ctx.lineTo(36 + arrowLen, -16);
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.moveTo(36 + arrowLen + 6, -16);
-            ctx.lineTo(36 + arrowLen - 2, -21);
-            ctx.lineTo(36 + arrowLen - 2, -11);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.font = 'bold 11px Segoe UI';
-            ctx.fillText(`v = ${v.toFixed(1)} m/s`, 36, -24);
-        }
-
-        ctx.restore();
-    }
-
-    function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        clouds.forEach(c => drawCloud(c.x, c.y, c.r));
-
-        const roadY = 198;
-        ctx.fillStyle = '#636e72';
-        ctx.fillRect(0, roadY, canvas.width, 44);
-
-        ctx.strokeStyle = '#ffeaa7';
-        ctx.lineWidth = 3;
-        ctx.setLineDash([18, 14]);
-        ctx.beginPath();
-        ctx.moveTo(0, roadY + 22);
-        ctx.lineTo(canvas.width, roadY + 22);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        const startX = 45;
-        ctx.fillStyle = '#2d3436';
-        ctx.font = '600 11px Segoe UI';
-        for (let m = 0; m <= trackLengthMeters; m += 10) {
-            const mx = startX + m * pixelsPerMeter;
-            ctx.fillRect(mx, roadY + 44, 2, 8);
-            ctx.fillText(`${m}m`, mx - 10, roadY + 63);
-        }
-
-        const carX = startX + s * pixelsPerMeter;
-        const wheelAngle = (s * pixelsPerMeter) / 9;
-        drawCar(carX, roadY - 26, wheelAngle);
-    }
-
-    updateParams();
-    draw();
-</script>
+  <script src="script.js"></script>
 </body>
 </html>

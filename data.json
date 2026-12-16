@@ -1,0 +1,341 @@
+{
+  "meta": {
+    "appName": "MOTION LAB – VIRTUAL LABORATORY OF STRAIGHT MOTION",
+    "version": "1.0.0",
+    "subject": "Fisika SMA – Gerak Lurus Beraturan (GLB) & Gerak Lurus Berubah Beraturan (GLBB)"
+  },
+  "narration": {
+    "home": "Selamat datang di MOTION LAB, Virtual Laboratory of Straight Motion. Di laboratorium virtual ini kamu akan mempelajari Gerak Lurus Beraturan atau GLB dan Gerak Lurus Berubah Beraturan atau GLBB secara visual dan interaktif. Amati bagaimana kereta bergerak dengan kecepatan tetap pada GLB, serta bagaimana mobil bertambah atau berkurang kecepatannya pada GLBB. Gunakan menu navigasi di atas atau tekan tombol Mulai Belajar untuk memulai eksperimen.",
+    "glb": "Kamu sedang berada di Laboratorium GLB dengan simulasi kereta api. Pada Gerak Lurus Beraturan, kereta bergerak pada lintasan lurus dengan kecepatan tetap sehingga percepatannya sama dengan nol. Dalam perhitungan fisika, kecepatan dalam kilometer per jam dikonversi ke meter per sekon dengan membagi nilai kilometer per jam dengan 3,6. Jarak tempuh dihitung menggunakan rumus s sama dengan v dikali t. Geser slider kecepatan dan tekan Play untuk mengamati gerak kereta serta grafik s-t, v-t, dan a-t.",
+    "glbb": "Kamu sedang berada di Laboratorium GLBB dengan simulasi mobil di jalan raya lurus. Pada Gerak Lurus Berubah Beraturan, kecepatan mobil berubah secara teratur setiap detik karena adanya percepatan konstan. Pilih mode GLBB dipercepat jika percepatan bernilai positif, atau GLBB diperlambat jika percepatan bernilai negatif. Pada mode diperlambat, mobil akan berhenti ketika kecepatannya mencapai nol dan tidak berlanjut ke nilai negatif. Rumus utama yang digunakan adalah vt sama dengan v0 ditambah a dikali t, serta s sama dengan v0 dikali t ditambah setengah a dikali t kuadrat.",
+    "materi": "Bagian Materi dan Rumus merangkum konsep dasar GLB dan GLBB untuk siswa SMA. Perbedaan paling mendasar terletak pada kecepatannya: GLB memiliki kecepatan tetap dan percepatan nol, sedangkan GLBB memiliki percepatan tetap sehingga kecepatan berubah secara beraturan. Perhatikan satuan dalam Sistem Internasional atau SI, yaitu meter untuk jarak, sekon untuk waktu, meter per sekon untuk kecepatan, dan meter per sekon kuadrat untuk percepatan.",
+    "grafik": "Bagian Grafik Interaktif menampilkan hubungan posisi terhadap waktu atau s-t, kecepatan terhadap waktu atau v-t, dan percepatan terhadap waktu atau a-t secara langsung. Pada GLB, grafik s-t berupa garis lurus miring menanjak, grafik v-t berupa garis datar horizontal, dan grafik a-t berada tepat di nilai nol. Pada GLBB dipercepat dengan kecepatan awal nol, grafik s-t melengkung ke atas, grafik v-t naik linier, dan grafik a-t berupa garis datar positif.",
+    "latihan": "Selamat mengerjakan Latihan Soal MOTION LAB. Terdapat 15 soal pilihan ganda yang mencakup konsep GLB, perhitungan GLB dan GLBB, serta analisis GLBB. Pilih salah satu jawaban pada tiap soal untuk melihat umpan balik langsung dan pembahasan lengkap, lalu lihat nilai akhirmu."
+  },
+  "materi": {
+    "glb": {
+      "title": "Gerak Lurus Beraturan (GLB)",
+      "definition": "Gerak suatu benda yang lintasannya berupa garis lurus dan menempuh jarak yang sama dalam selang waktu yang sama (kecepatannya konstan).",
+      "characteristics": [
+        "Kecepatan benda (v) selalu tetap (konstan) sepanjang lintasan.",
+        "Percepatan benda sama dengan nol (a = 0 m/s²).",
+        "Jarak tempuh berbanding lurus dengan waktu (s sebanding dengan t).",
+        "Grafik v-t berbentuk garis lurus sejajar sumbu waktu (horizontal)."
+      ],
+      "formulas": [
+        {
+          "name": "Jarak Tempuh",
+          "eq": "s = v × t",
+          "desc": "Jarak sama dengan kecepatan dikali waktu."
+        },
+        {
+          "name": "Kecepatan",
+          "eq": "v = s / t",
+          "desc": "Kecepatan sama dengan jarak dibagi waktu."
+        },
+        {
+          "name": "Waktu Tempuh",
+          "eq": "t = s / v",
+          "desc": "Waktu sama dengan jarak dibagi kecepatan."
+        }
+      ]
+    },
+    "glbb": {
+      "title": "Gerak Lurus Berubah Beraturan (GLBB)",
+      "definition": "Gerak suatu benda pada lintasan lurus dengan percepatan yang selalu tetap (konstan), sehingga kecepatannya berubah secara teratur setiap sekon.",
+      "characteristics": [
+        "Percepatan benda (a) bersifat tetap/konstan (a ≠ 0 m/s²).",
+        "Kecepatan berubah secara beraturan: bertambah pada GLBB dipercepat (a > 0) dan berkurang pada GLBB diperlambat (a < 0).",
+        "Grafik v-t berbentuk garis lurus miring (naik jika dipercepat, turun jika diperlambat).",
+        "Grafik s-t berbentuk kurva parabola."
+      ],
+      "formulas": [
+        {
+          "name": "Kecepatan Akhir",
+          "eq": "vₜ = v₀ + a · t",
+          "desc": "Kecepatan pada waktu t sama dengan kecepatan awal ditambah percepatan kali waktu."
+        },
+        {
+          "name": "Jarak Tempuh",
+          "eq": "s = v₀ · t + ½ · a · t²",
+          "desc": "Jarak tempuh gabungan komponen kecepatan awal dan percepatan."
+        },
+        {
+          "name": "Hubungan Tanpa Waktu",
+          "eq": "vₜ² = v₀² + 2 · a · s",
+          "desc": "Mengaitkan kecepatan akhir, kecepatan awal, percepatan, dan jarak."
+        }
+      ]
+    },
+    "comparison": [
+      {
+        "aspect": "Kecepatan (v)",
+        "glb": "Tetap / Konstan",
+        "glbb": "Berubah secara beraturan"
+      },
+      {
+        "aspect": "Percepatan (a)",
+        "glb": "Nol (a = 0 m/s²)",
+        "glbb": "Tetap / Konstan (a ≠ 0 m/s²)"
+      },
+      {
+        "aspect": "Grafik v-t",
+        "glb": "Garis lurus horizontal",
+        "glbb": "Garis lurus miring (naik/turun)"
+      },
+      {
+        "aspect": "Grafik s-t",
+        "glb": "Garis lurus miring",
+        "glbb": "Kurva parabola (lengkung)"
+      }
+    ],
+    "units": [
+      {
+        "symbol": "s",
+        "quantity": "Jarak / Posisi",
+        "unit": "meter (m)"
+      },
+      {
+        "symbol": "v₀, vₜ, v",
+        "quantity": "Kecepatan Awal, Akhir, Tetap",
+        "unit": "meter per sekon (m/s)"
+      },
+      {
+        "symbol": "a",
+        "quantity": "Percepatan / Perlambatan",
+        "unit": "meter per sekon kuadrat (m/s²)"
+      },
+      {
+        "symbol": "t",
+        "quantity": "Selang Waktu",
+        "unit": "sekon (s)"
+      }
+    ],
+    "examples": [
+      {
+        "title": "Contoh 1 – Perhitungan GLB",
+        "problem": "Sebuah kereta melaju lurus dengan kecepatan tetap 72 km/jam selama 15 sekon. Berapa jarak yang ditempuh kereta?",
+        "steps": [
+          "Ubah kecepatan ke SI: v = 72 km/jam = 72 / 3,6 m/s = 20 m/s.",
+          "Gunakan rumus GLB: s = v × t = 20 m/s × 15 s = 300 m."
+        ],
+        "answer": "Jarak yang ditempuh kereta adalah 300 meter."
+      },
+      {
+        "title": "Contoh 2 – Perhitungan GLBB Dipercepat",
+        "problem": "Sebuah mobil mula-mula diam (v₀ = 0 m/s), lalu dipercepat sebesar 3 m/s² selama 4 sekon. Hitung kecepatan akhir dan jarak tempuhnya!",
+        "steps": [
+          "Kecepatan akhir: vₜ = v₀ + a·t = 0 + (3)(4) = 12 m/s.",
+          "Jarak tempuh: s = v₀·t + ½·a·t² = 0 + ½(3)(4)² = 1,5 × 16 = 24 m."
+        ],
+        "answer": "Kecepatan akhir 12 m/s dan jarak tempuh 24 meter."
+      },
+      {
+        "title": "Contoh 3 – Analisis GLBB Diperlambat",
+        "problem": "Mobil melaju 20 m/s lalu direm dengan perlambatan 5 m/s² hingga berhenti. Berapa waktu yang dibutuhkan sampai berhenti?",
+        "steps": [
+          "Saat berhenti, vₜ = 0 m/s dan perlambatan berarti a = −5 m/s².",
+          "Gunakan vₜ = v₀ + a·t → 0 = 20 + (−5)t → 5t = 20 → t = 4 sekon."
+        ],
+        "answer": "Mobil berhenti setelah 4 sekon."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": 1,
+      "category": "Konsep GLB",
+      "question": "Syarat utama suatu benda dikatakan mengalami Gerak Lurus Beraturan (GLB) adalah...",
+      "options": [
+        "Lintasan lurus dan kecepatan selalu tetap",
+        "Lintasan lurus dan percepatan selalu bertambah",
+        "Lintasan lengkung dan kelajuan tetap",
+        "Kecepatan berubah secara teratur pada lintasan lurus"
+      ],
+      "answer": 0,
+      "explanation": "Pada GLB, benda bergerak lurus dengan kecepatan konstan sehingga percepatannya nol (a = 0)."
+    },
+    {
+      "id": 2,
+      "category": "Konsep GLB",
+      "question": "Berapakah besar percepatan benda yang sedang bergerak lurus beraturan?",
+      "options": [
+        "Sama dengan kecepatannya",
+        "Sama dengan nol (0 m/s²)",
+        "Selalu bernilai positif",
+        "Bergantung pada jarak tempuhnya"
+      ],
+      "answer": 1,
+      "explanation": "Karena kecepatannya tidak berubah (Δv = 0), maka percepatan a = Δv / Δt = 0 m/s²."
+    },
+    {
+      "id": 3,
+      "category": "Konsep GLB",
+      "question": "Bagaimana bentuk grafik kecepatan terhadap waktu (v-t) untuk benda yang melakukan GLB?",
+      "options": [
+        "Garis lurus miring ke atas",
+        "Kurva parabola terbuka ke atas",
+        "Garis lurus horizontal sejajar sumbu waktu",
+        "Garis lurus menurun tajam ke nol"
+      ],
+      "answer": 2,
+      "explanation": "Karena nilai kecepatan tetap sepanjang waktu, grafik v-t berupa garis mendatar (horizontal)."
+    },
+    {
+      "id": 4,
+      "category": "Konsep GLB",
+      "question": "Jika sebuah kereta melakukan GLB selama 6 sekon, maka jarak yang ditempuh pada detik ke-2 dan ke-5 memiliki sifat...",
+      "options": [
+        "Jarak pada detik ke-5 selalu lebih besar dua kali lipat",
+        "Jarak yang ditempuh per satuan waktu selalu sama",
+        "Jarak semakin mengecil karena gesekan udara diabaikan",
+        "Jarak menjadi nol setelah detik ke-3"
+      ],
+      "answer": 1,
+      "explanation": "Ciri khas GLB adalah menempuh jarak yang sama dalam selang waktu yang sama (Δs / Δt = konstan)."
+    },
+    {
+      "id": 5,
+      "category": "Konsep GLB",
+      "question": "Dalam satuan SI, konversi kecepatan 36 km/jam ke dalam m/s yang tepat adalah...",
+      "options": [
+        "3,6 m/s",
+        "10 m/s",
+        "36 m/s",
+        "129,6 m/s"
+      ],
+      "answer": 1,
+      "explanation": "36 km/jam = 36.000 m / 3.600 s = 36 / 3,6 m/s = 10 m/s."
+    },
+    {
+      "id": 6,
+      "category": "Perhitungan GLB & GLBB",
+      "question": "Sebuah kereta melaju lurus beraturan dengan kecepatan 54 km/jam selama 10 sekon. Jarak yang ditempuh kereta adalah...",
+      "options": [
+        "54 meter",
+        "150 meter",
+        "540 meter",
+        "15 meter"
+      ],
+      "answer": 1,
+      "explanation": "v = 54 km/jam = 54 / 3,6 = 15 m/s. Maka s = v × t = 15 m/s × 10 s = 150 m."
+    },
+    {
+      "id": 7,
+      "category": "Perhitungan GLB & GLBB",
+      "question": "Sebuah mobil bergerak lurus dengan kecepatan tetap 18 m/s. Berapa waktu yang diperlukan untuk menempuh jarak 270 meter?",
+      "options": [
+        "12 sekon",
+        "15 sekon",
+        "18 sekon",
+        "20 sekon"
+      ],
+      "answer": 1,
+      "explanation": "Gunakan rumus t = s / v = 270 m / 18 m/s = 15 sekon."
+    },
+    {
+      "id": 8,
+      "category": "Perhitungan GLB & GLBB",
+      "question": "Mobil mula-mula bergerak dengan kecepatan 6 m/s, lalu dipercepat 2 m/s² selama 5 sekon. Kecepatan akhirnya (vₜ) adalah...",
+      "options": [
+        "10 m/s",
+        "12 m/s",
+        "16 m/s",
+        "26 m/s"
+      ],
+      "answer": 2,
+      "explanation": "Gunakan vₜ = v₀ + a·t = 6 + (2 × 5) = 6 + 10 = 16 m/s."
+    },
+    {
+      "id": 9,
+      "category": "Perhitungan GLB & GLBB",
+      "question": "Sebuah mobil berangkat dari keadaan diam (v₀ = 0 m/s) dengan percepatan tetap 4 m/s² selama 3 sekon. Jarak tempuhnya adalah...",
+      "options": [
+        "12 meter",
+        "18 meter",
+        "24 meter",
+        "36 meter"
+      ],
+      "answer": 1,
+      "explanation": "Gunakan s = v₀·t + ½·a·t² = 0 + ½(4)(3²) = 2 × 9 = 18 meter."
+    },
+    {
+      "id": 10,
+      "category": "Perhitungan GLB & GLBB",
+      "question": "Mobil melaju 15 m/s kemudian direm dengan perlambatan 3 m/s² hingga kecepatannya menjadi 6 m/s. Jarak yang ditempuh selama pengereman adalah...",
+      "options": [
+        "18 meter",
+        "27 meter",
+        "31,5 meter",
+        "45 meter"
+      ],
+      "answer": 2,
+      "explanation": "Gunakan vₜ² = v₀² + 2as → 6² = 15² + 2(−3)s → 36 = 225 − 6s → 6s = 189 → s = 31,5 meter."
+    },
+    {
+      "id": 11,
+      "category": "Analisis GLBB",
+      "question": "Pada simulasi GLBB diperlambat, mobil melaju dengan v₀ = 12 m/s dan perlambatan 4 m/s². Pada detik ke berapa mobil berhenti dan bagaimana kecepatannya setelah itu?",
+      "options": [
+        "Berhenti pada t = 3 s, lalu kecepatannya menjadi −4 m/s pada t = 4 s",
+        "Berhenti pada t = 3 s, dan kecepatannya tetap 0 m/s (tidak berlanjut ke nilai negatif)",
+        "Berhenti pada t = 4 s, lalu mundur dengan kecepatan 4 m/s",
+        "Tidak pernah berhenti karena percepatan selalu positif"
+      ],
+      "answer": 1,
+      "explanation": "0 = 12 − 4t → t = 3 s. Pada pengereman hingga berhenti, kecepatan berhenti di 0 m/s dan tidak berlanjut menjadi negatif."
+    },
+    {
+      "id": 12,
+      "category": "Analisis GLBB",
+      "question": "Jika dua mobil memulai GLBB dari diam (v₀ = 0) dengan percepatan masing-masing a₁ = 2 m/s² dan a₂ = 4 m/s², perbandingan jarak tempuh pada waktu yang sama adalah...",
+      "options": [
+        "1 : 2",
+        "1 : 4",
+        "2 : 1",
+        "4 : 1"
+      ],
+      "answer": 0,
+      "explanation": "Karena s = ½·a·t² dan waktu t sama, maka s sebanding dengan a. Jadi s₁ : s₂ = a₁ : a₂ = 2 : 4 = 1 : 2."
+    },
+    {
+      "id": 13,
+      "category": "Analisis GLBB",
+      "question": "Sebuah mobil mengalami GLBB dipercepat dari v₀ = 0. Mengapa grafik posisi terhadap waktu (s-t) berbentuk lengkung (parabola) dan bukan garis lurus?",
+      "options": [
+        "Karena kecepatannya bertambah terus sehingga jarak per detik makin besar",
+        "Karena lintasannya berbentuk lingkaran",
+        "Karena percepatannya berubah-ubah setiap detik",
+        "Karena waktu berjalan tidak beraturan"
+      ],
+      "answer": 0,
+      "explanation": "Pada GLBB dipercepat, s = ½·a·t² bergantung pada kuadrat waktu (t²), sehingga pertambahan jarak tiap sekon semakin besar dan membentuk kurva parabola."
+    },
+    {
+      "id": 14,
+      "category": "Analisis GLBB",
+      "question": "Pada grafik v-t sebuah benda yang bergerak lurus, garis miring ke bawah menunjukkan bahwa benda...",
+      "options": [
+        "Sedang diam di tempat",
+        "Sedang mengalami GLBB diperlambat (kecepatan berkurang secara teratur)",
+        "Sedang mengalami GLB dengan kecepatan tinggi",
+        "Sedang berpindah jalur ke kiri"
+      ],
+      "answer": 1,
+      "explanation": "Kemiringan (gradien) grafik v-t menyatakan percepatan (a = Δv / Δt). Gradien negatif menunjukkan kecepatan menurun secara beraturan (diperlambat)."
+    },
+    {
+      "id": 15,
+      "category": "Analisis GLBB",
+      "question": "Sebuah mobil melaju 20 m/s lalu direm hingga berhenti dalam 5 sekon dengan perlambatan tetap. Berapa jarak total yang ditempuh mobil sejak mulai direm hingga berhenti?",
+      "options": [
+        "25 meter",
+        "50 meter",
+        "75 meter",
+        "100 meter"
+      ],
+      "answer": 1,
+      "explanation": "Perlambatan a = (0 − 20) / 5 = −4 m/s². Jarak s = v₀·t + ½·a·t² = (20 × 5) + ½(−4)(5²) = 100 − 50 = 50 meter."
+    }
+  ]
+}
